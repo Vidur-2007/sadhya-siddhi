@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sādhya Siddhi</title>
+<meta name="description" content="Sādhya Siddhi: when you can't do it all, achieve what matters most. Prototype with demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Noto+Sans+Devanagari:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm and exact: a student's impossible week, then a tool that decides with them
+   IDEA an hourglass: time is fixed; the work is sand that does not all fit
+   PICTURE thousands of glowing grains in the intro; inside the app, the radar timeline and plan bars
+   COLOUR night navy with ivory, teal and gold; red only for what doesn't fit or is closed; the app sits on ivory
+   TYPE Instrument Serif for story lines, Manrope for numbers and headings, Inter for text; LAYOUT sticky stage, then sidebar app */
+:root{--navy:#101A2C;--navy2:#1B2841;--nline:#2F3E5C;--ivory:#F5F3EE;--paper:#FFFEFB;--line:#D8D3C8;--ink:#101A2C;--mute:#505A6B;--gold:#E8C77A;--goldd:#7A5A12;--goldp:#FBF1D8;--teal:#2B6C60;--teal2:#4D9A8A;--tealp:#E3F0EC;--red:#A9453B;--redp:#F6E4E0;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ivory);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+/* ---------- intro ---------- */
+#intro{background:#0B1322;color:#F5F3EE}
+.itop{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px);pointer-events:none;color:#F5F3EE}
+.itop>*{pointer-events:auto}
+.mark{display:flex;align-items:baseline;gap:10px;flex:1}
+.mark .dv{font-family:'Noto Sans Devanagari',sans-serif;font-size:20px;color:var(--gold)}
+.mark .en{font-family:Manrope,sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em}
+.ichip{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(232,199,122,.14);color:var(--gold)}
+.ibtn{font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid rgba(245,243,238,.25);background:rgba(11,19,34,.55);color:inherit;min-height:44px}
+.itop.day .ibtn{background:#FFFEFB;border-color:#D8D3C8}.itop.day .ichip{background:#FBF1D8;color:#7A5A12}
+.story{position:relative;height:640vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.line{position:absolute;left:0;right:0;top:12vh;padding:0 max(6vw,20px);text-align:center;opacity:0;pointer-events:none}
+.line h2{font:400 clamp(34px,6vw,78px)/1.04 'Instrument Serif',Georgia,serif;margin:0;text-wrap:balance}
+.line h2 em{color:var(--gold)}
+.line p{margin:14px auto 0;max-width:640px;color:#9AA6BC;font-size:clamp(14px,1.6vw,17px)}
+.hint{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);text-align:center;color:#9AA6BC;font-size:14px}
+.hint i{display:block;width:1px;height:36px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 1.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(.2);transform-origin:top}60%{transform:scaleY(1)}100%{opacity:0}}
+.nums{display:flex;gap:clamp(10px,3vw,28px);justify-content:center;margin-top:18px;flex-wrap:wrap}
+.nums div{padding:10px 16px;border-radius:12px;background:rgba(245,243,238,.06);border:1px solid rgba(245,243,238,.14);min-width:104px}
+.nums b{display:block;font:800 clamp(26px,3.4vw,40px)/1.1 Manrope,sans-serif}
+.nums span{font-size:12px;color:#9AA6BC}
+.cd{font:800 clamp(22px,2.6vw,30px) Manrope,sans-serif;color:var(--gold);margin-top:10px;white-space:nowrap}
+.rail{position:fixed;right:max(2vw,10px);top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;gap:2px;color:#9AA6BC}
+.rail button{all:unset;cursor:pointer;display:flex;justify-content:flex-end;gap:10px;align-items:center;padding:8px 4px;font-size:12px}
+.rail button span{opacity:0;transition:opacity .3s}
+.rail button[aria-current=true]{color:var(--gold)}.rail button[aria-current=true] span{opacity:1}
+.ibar{position:fixed;left:max(4vw,16px);right:max(4vw,16px);bottom:16px;height:2px;background:rgba(154,166,188,.25);z-index:25;border-radius:2px}
+.ibar i{display:block;height:100%;width:0;background:var(--gold);border-radius:2px}
+.phone{position:fixed;z-index:22;left:50%;top:25vh;height:min(58vh,560px);aspect-ratio:9/18.5;border-radius:40px;background:#101A2C;padding:12px;box-shadow:0 40px 80px rgba(16,26,44,.28);transform:translate(-50%,30%);opacity:0;pointer-events:none}
+.scr{height:100%;border-radius:30px;background:linear-gradient(#F5F3EE,#ECE6D8);padding:34px 12px 12px;color:#101A2C;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.scr .t{font:400 clamp(36px,6vh,54px)/1 'Instrument Serif',serif;text-align:center}
+.scr .d{text-align:center;font-size:12px;color:#505A6B;margin-top:-6px}
+.note{background:rgba(255,254,251,.94);border-radius:16px;padding:12px 14px;box-shadow:0 6px 20px rgba(16,26,44,.12);font-size:13px;line-height:1.4}
+.note small{display:flex;justify-content:space-between;color:#505A6B;font-size:11px;margin-bottom:4px}
+.note b{display:block;font-size:14px}
+.note .acts{display:flex;gap:8px;margin-top:10px}.note .acts span{flex:1;text-align:center;padding:8px;border-radius:10px;font-weight:600;font-size:12px;background:#E6E3DC}.note .acts span:first-child{background:#2B6C60;color:#FFFEFB}
+.icta{position:fixed;z-index:23;left:0;right:0;bottom:5vh;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;pointer-events:none;padding:0 16px}
+.icta a{font-weight:600;font-size:15px;padding:14px 22px;border-radius:12px;text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
+.icta a.p{background:#2B6C60;color:#FFFEFB}.icta a.s{background:#FFFEFB;color:#101A2C;border:1px solid #D8D3C8}
+@media(max-width:600px){.rail{display:none}.ichip,.mark .en{display:none}.phone{height:54vh;top:19vh;padding:9px}.note{font-size:11px;padding:10px}.note b{font-size:12px}.scr .t{font-size:34px}.icta{bottom:3vh}.icta a{padding:12px 18px}}
+</style>
+<style>
+/* ---------- app shell ---------- */
+#app{display:none;min-height:100vh}
+.shell{display:flex;flex-wrap:wrap;min-height:100vh}
+.side{flex:0 0 248px;background:var(--navy);color:#C9D1E0;padding:20px 12px 28px}
+.side .brand{padding:0 12px 6px;cursor:pointer}
+.side .brand .dv{font-family:'Noto Sans Devanagari',sans-serif;font-size:26px;color:var(--gold);line-height:1.3}
+.side .brand .en{font-family:Manrope,sans-serif;font-weight:800;color:#FFFEFB;font-size:14px;letter-spacing:.05em}
+.grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8D99AF;margin:16px 12px 4px;font-weight:600}
+.nav{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;color:#C9D1E0;font-size:14px;text-decoration:none}
+.nav:hover{background:var(--navy2);color:#FFFEFB}
+.nav i{width:6px;height:6px;border-radius:3px;background:var(--nline);flex:none}
+.nav.on{background:var(--navy2);color:var(--gold);font-weight:600}.nav.on i{background:var(--gold)}
+.nav .ct{margin-left:auto;font-size:11px;background:var(--gold);color:var(--navy);border-radius:999px;padding:0 7px;font-weight:700}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 28px;border-bottom:1px solid var(--line);background:rgba(245,243,238,.92);backdrop-filter:blur(6px);position:sticky;top:0;z-index:10}
+.topbar h1{font:800 22px Manrope,sans-serif;margin:0;flex:1 1 180px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap}
+.pill.bad{background:var(--redp);color:var(--red)}.pill.ok{background:var(--tealp);color:var(--teal)}
+.pill i{width:8px;height:8px;border-radius:4px;background:currentColor}
+.clockb{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:13px;white-space:nowrap}
+.demo-chip{padding:6px 10px;border-radius:999px;background:var(--goldp);color:var(--goldd);font-size:12px;font-weight:600;white-space:nowrap}
+.search{display:flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:13px;color:var(--mute);min-width:200px;cursor:pointer}
+.view{padding:24px 28px 60px;max-width:1220px;width:100%}
+.side .menu-t{display:none}
+@media(max-width:860px){.side{flex:1 1 100%;padding:12px}.side nav{display:none}.side.open nav{display:block}.side .menu-t{display:inline-flex}.side .brand{display:flex;align-items:center;gap:12px}.topbar{padding:12px 16px}.view{padding:18px 16px 60px}}
+</style>
+<style>
+/* ---------- components ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h2,.card h3{font:800 17px Manrope,sans-serif;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:16px}.row>*{flex:1 1 300px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr}}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}.tile .big{font-size:26px}}
+.stack{display:flex;flex-direction:column;gap:16px}
+.tile .big{font:800 clamp(30px,3.6vw,40px)/1.1 Manrope,sans-serif}
+.tile .lbl{font-size:13px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:14px;min-height:40px;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--teal);border-color:var(--teal);color:#FFFEFB}
+.btn.g{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.d{color:var(--red)}
+.btn.sm{padding:5px 10px;min-height:32px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:13px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#FFFEFB}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.t-auto{background:var(--tealp);color:var(--teal)}.t-appr{background:var(--goldp);color:var(--goldd)}.t-never{background:var(--redp);color:var(--red)}
+.t-high{background:var(--redp);color:var(--red)}.t-med{background:var(--goldp);color:var(--goldd)}.t-low{background:var(--tealp);color:var(--teal)}
+.t-L{background:var(--tealp);color:var(--teal)}.t-D{background:var(--goldp);color:var(--goldd)}.t-R{background:#E6E3DC;color:var(--mute)}
+.muted{color:var(--mute)}.small{font-size:13px}.tiny{font-size:12px}
+.hbar{height:12px;border-radius:6px;background:#EEEAE2;position:relative;overflow:hidden}
+.hbar>i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid #EAE5DA;vertical-align:top}
+.scroll{overflow-x:auto}
+.alert{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 20px;border-radius:12px;background:var(--navy);color:#FFFEFB}
+.alert .sub{color:#C9D1E0;font-size:13px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #E6E0D3;font-size:13.5px}
+input[type=text],input[type=number],input[type=time],select,textarea{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:9px 11px;font-size:15px}
+textarea{width:100%;resize:vertical}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+.sw{display:flex;align-items:center;gap:10px;font-size:14px;padding:6px 0}
+.sw input{width:18px;height:18px;accent-color:var(--teal)}
+.hl{animation:hl 2.2s ease}
+@keyframes hl{0%,60%{box-shadow:0 0 0 3px var(--gold),0 0 0 8px rgba(232,199,122,.35)}100%{box-shadow:none}}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+details.fl{margin-top:26px}
+details.fl summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mute);padding:10px 0}
+.flist{columns:2 320px;column-gap:24px;font-size:13px;margin:0;padding:0;list-style:none}
+.flist li{break-inside:avoid;display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px dashed #E6E0D3}
+.flist code{font-size:11px;color:var(--mute);flex:none}
+.empty{padding:24px;text-align:center;color:var(--mute);font-size:14px}
+</style>
+<style>
+/* ---------- radar, calendar, overlays ---------- */
+.radar{position:relative}
+.rrow{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 0}
+.rtrack{position:relative;height:28px;background:#EEEAE2;border-radius:7px;overflow:hidden}
+.rtrack .open{position:absolute;left:0;top:0;bottom:0;background:var(--teal2);border-radius:7px;transition:width .6s}
+.rtrack .closed{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(45deg,#E9C9C3 0 6px,#F3DDD8 6px 12px)}
+.rtrack .lab{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:600;color:#FFFEFB;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.cursor{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--gold);box-shadow:0 0 0 3px rgba(232,199,122,.25);transition:left .6s;z-index:2}
+.sweep{position:absolute;top:0;bottom:0;width:120px;background:linear-gradient(90deg,transparent,rgba(232,199,122,.22),transparent);animation:sweep 5s linear infinite;pointer-events:none}
+@keyframes sweep{from{left:-120px}to{left:100%}}
+@media(max-width:700px){.rrow{grid-template-columns:1fr}.rhead{display:none!important}}
+.cal{display:grid;grid-template-columns:52px repeat(7,minmax(96px,1fr));min-width:780px;font-size:11.5px}
+.cal .hd{padding:8px 6px;font-weight:700;font-size:12.5px;border-bottom:1px solid var(--line);text-align:center}
+.cal .hr{height:30px;border-top:1px solid #EEE9DE;color:var(--mute);padding-right:6px;text-align:right;font-size:11px}
+.cal .col{position:relative;border-left:1px solid #EEE9DE}
+.ev{position:absolute;left:3px;right:3px;border-radius:6px;padding:3px 6px;overflow:hidden;line-height:1.25}
+.ev.cls{background:#E6E3DC;color:var(--mute)}.ev.slp{background:repeating-linear-gradient(45deg,#ECE8DF 0 5px,#F2EEE6 5px 10px);color:#8A8F99}
+.ev.free{border:1.5px dashed var(--teal2);background:rgba(227,240,236,.45);color:var(--teal)}
+.ev.study{background:var(--teal);color:#FFFEFB}.ev.pl{background:var(--gold);color:var(--navy)}.ev.exam{background:var(--navy);color:#FFFEFB}
+.ev.clash{outline:2px solid var(--red)}
+#tour{position:fixed;right:20px;bottom:20px;z-index:60;width:min(380px,calc(100vw - 32px));background:var(--navy);color:#FFFEFB;border-radius:16px;padding:18px 20px;box-shadow:0 20px 50px rgba(16,26,44,.35);display:none}
+#tour h3{font:400 26px/1.1 'Instrument Serif',serif;margin:6px 0 8px}
+#tour p{margin:0 0 14px;color:#C9D1E0;font-size:14px}
+#tour .dots{display:flex;gap:4px}#tour .dots i{flex:1;height:4px;border-radius:2px;background:var(--nline)}#tour .dots i.on{background:var(--gold)}
+#pal{position:fixed;inset:0;z-index:70;background:rgba(16,26,44,.45);display:none;align-items:flex-start;justify-content:center;padding-top:12vh}
+#pal .box{width:min(640px,calc(100vw - 24px));background:var(--paper);border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.3);overflow:hidden}
+#pal input{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 18px;font-size:16px;outline:0}
+#pal ul{list-style:none;margin:0;padding:6px;max-height:52vh;overflow:auto}
+#pal li button{all:unset;display:flex;gap:10px;align-items:baseline;width:100%;padding:9px 12px;border-radius:8px;cursor:pointer;box-sizing:border-box;font-size:14px}
+#pal li button:hover,#pal li button:focus{background:var(--goldp)}
+#toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{background:var(--navy);color:#FFFEFB;padding:10px 14px;border-radius:10px;font-size:14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:fade .25s}
+.toast button{all:unset;cursor:pointer;color:var(--gold);font-weight:700}
+.modal{position:fixed;inset:0;z-index:75;background:rgba(16,26,44,.45);display:none;align-items:center;justify-content:center;padding:16px}
+.modal .box{background:var(--paper);border-radius:14px;padding:22px;width:min(520px,100%);max-height:86vh;overflow:auto}
+.flip{perspective:900px;cursor:pointer;min-height:150px}
+.flip .in{position:relative;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fc,.flip .bc{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line)}
+.flip .fc{background:var(--paper);font-weight:600}.flip .bc{background:var(--navy);color:#FFFEFB;transform:rotateY(180deg);font-size:14px}
+.trace li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;animation:fade .35s}
+.trace .ic{flex:0 0 28px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.heat{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px}
+.heat i{aspect-ratio:1;border-radius:4px;display:block}
+</style>
+</head>
+<body>
+<!-- ================= INTRO ================= -->
+<div id="intro">
+<header class="itop" id="itop">
+  <div class="mark"><span class="dv">साध्य सिद्धि</span><span class="en">SĀDHYA SIDDHI</span></div>
+  <span class="ichip">Prototype · demo data</span>
+  <a class="ibtn" href="#dashboard" style="text-decoration:none;display:inline-flex;align-items:center">Open the app</a>
+  <button class="ibtn" id="skip">Skip intro →</button>
+</header>
+<section class="story" id="story" aria-label="Intro story">
+  <div class="stage">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="line" data-k="0" style="top:30vh"><h2>When you can't do it all,<br>achieve what matters most.</h2><p>An AI agent for students whose week has more work than hours.</p></div>
+    <div class="hint" id="hint">Scroll to begin<i></i></div>
+    <div class="line" data-k="1"><h2>Every week, the work piles up.</h2><p>Database exam · OS assignment · Placement test</p></div>
+    <div class="line" data-k="2"><h2>Twenty hours of work.<br><em>Fourteen</em> hours of time.</h2>
+      <div class="nums"><div><b>20 h</b><span>Needed</span></div><div><b style="color:#8FD1C2">14 h</b><span>Free</span></div><div><b id="n3" style="color:#E0675A">−6 h</b><span>Doesn't fit</span></div></div></div>
+    <div class="line" data-k="3"><h2>Some chances close for good.</h2><p>Extension request closes Thursday 12:00</p><div class="cd" id="cd">16 h 00 m 00 s left</div></div>
+    <div class="line" data-k="4"><h2>Choose what to protect.</h2><p>Plan A keeps the exam and the placement test whole. If the extension isn't approved by Thursday noon, Plan B takes over.</p></div>
+    <div class="line" data-k="5" style="color:#101A2C;top:9vh"><h2>You approve. It acts.</h2></div>
+  </div>
+</section>
+<nav class="rail" id="rail" aria-label="Intro chapters"></nav>
+<div class="ibar" aria-hidden="true"><i id="ibar"></i></div>
+<div class="phone" id="phone" aria-hidden="true"><div class="scr">
+  <div class="t">20:05</div><div class="d">Wednesday, 9 December</div>
+  <div class="note"><small><span>Sādhya Siddhi</span><span>now</span></small><b>Extension draft ready</b>OS assignment · window closes Thu 12:00. Plan B is ready if it's refused.<div class="acts"><span>Approve</span><span>Edit</span></div></div>
+  <div class="note"><small><span>Sādhya Siddhi</span><span>now</span></small><b>8 h of database revision</b>Blocked in your free slots. Sleep untouched.</div>
+</div></div>
+<div class="icta" id="icta"><a class="p" href="#demo">Start the 90-second demo</a><a class="s" href="#dashboard">Open the app</a></div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app">
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="brand"><div><div class="dv">साध्य सिद्धि</div><div class="en">SĀDHYA SIDDHI</div></div><button class="btn sm menu-t" id="menuT" aria-expanded="false" style="margin-left:auto;background:var(--navy2);color:#FFFEFB;border-color:var(--nline)">Menu</button></div>
+    <nav id="nav" aria-label="Main"></nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <h1 id="title">Dashboard</h1>
+      <span id="feas" class="pill bad"><i></i>−6 h · Over capacity</span>
+      <button class="clockb" id="clockB" aria-haspopup="true" data-f="F079">Wed 9 Dec, 20:00 ▾</button>
+      <span class="demo-chip">Prototype · demo data</span>
+      <button class="search" id="openPal" aria-label="Search features and tasks"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search 500 features <kbd style="margin-left:auto;font-size:11px">⌘K</kbd></button>
+    </header>
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+</div>
+</div>
+
+<div id="tour" role="dialog" aria-label="Guided demo"><div class="dots" id="tdots"></div><h3 id="tt"></h3><p id="tp"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="tBack" style="background:var(--navy2);color:#FFFEFB;border-color:var(--nline)">Back</button><button class="btn sm g" id="tNext">Next</button><button class="btn sm" id="tExit" style="margin-left:auto;background:transparent;color:#C9D1E0;border-color:var(--nline)">Exit demo</button></div></div>
+<div id="pal" role="dialog" aria-label="Search"><div class="box"><input id="palIn" placeholder="Search features, screens and tasks…" aria-label="Search"><ul id="palList"></ul></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
+<div id="toasts" aria-live="polite"></div>
+<script>
+{
+const CATS=["Smart task management", "Deadline intelligence", "Academic workload estimation", "Calendar and availability", "Feasibility engine", "Irrecoverability-based prioritisation", "Trade-off planning", "What-if simulation", "Agentic execution", "Email and communication", "Study assistance", "Academic performance intelligence", "Placement preparation", "Personal productivity", "Dynamic replanning", "Notifications and reminders", "Collaboration and group projects", "Campus information intelligence", "Risk detection and prevention", "Student wellbeing and workload balance", "Personalisation and learning", "Analytics and reporting", "Privacy, safety and permissions", "Advanced AI and agentic features", "Future scope and innovative features"];
+const FEATS=[[1,"Create tasks manually",1,"tasks","L"],[2,"Create tasks using natural language",1,"tasks","L"],[3,"Convert a sentence into a structured task",1,"tasks","L"],[4,"Automatically assign task titles",1,"tasks","L"],[5,"Add task descriptions",1,"tasks","L"],[6,"Categorise tasks by subject",1,"tasks","L"],[7,"Categorise tasks by task type",1,"tasks","L"],[8,"Assign task priority",1,"tasks","L"],[9,"Set task deadlines",1,"tasks","L"],[10,"Set task start dates",1,"tasks","L"],[11,"Set task duration estimates",1,"tasks","L"],[12,"Add task dependencies",1,"tasks","L"],[13,"Add subtasks",1,"tasks","L"],[14,"Create recurring tasks",1,"tasks","L"],[15,"Duplicate existing tasks",1,"tasks","L"],[16,"Archive completed tasks",1,"tasks","L"],[17,"Restore deleted tasks",1,"tasks","L"],[18,"Attach files to tasks",1,"tasks","D"],[19,"Add personal notes to tasks",1,"tasks","L"],[20,"Search tasks using natural language",1,"tasks","L"],[21,"Extract deadlines from emails",2,"inbox","L"],[22,"Extract deadlines from uploaded PDFs",2,"inbox","D"],[23,"Extract deadlines from images",2,"inbox","D"],[24,"Extract deadlines from college notices",2,"inbox","L"],[25,"Extract deadlines from assignment descriptions",2,"inbox","L"],[26,"Extract deadlines from syllabus documents",2,"inbox","D"],[27,"Extract deadlines from placement announcements",2,"inbox","L"],[28,"Extract deadlines from examination timetables",2,"inbox","D"],[29,"Detect multiple deadlines in one notice",2,"inbox","L"],[30,"Identify the subject associated with a deadline",2,"inbox","L"],[31,"Identify the task type associated with a deadline",2,"inbox","L"],[32,"Detect missing deadline information",2,"inbox","L"],[33,"Detect conflicting deadline dates",2,"inbox","L"],[34,"Identify deadline changes in updated notices",2,"inbox","L"],[35,"Compare old and new deadlines",2,"inbox","L"],[36,"Detect submission time versus examination time",2,"inbox","L"],[37,"Identify registration deadlines",2,"inbox","L"],[38,"Identify eligibility verification deadlines",2,"inbox","L"],[39,"Extract late submission policies",2,"inbox","L"],[40,"Show the original source of every extracted deadline",2,"inbox","L"],[41,"Estimate hours required for an assignment",3,"tasks","L"],[42,"Estimate revision hours for an examination",3,"tasks","L"],[43,"Estimate preparation hours for a placement test",3,"tasks","L"],[44,"Estimate project completion time",3,"tasks","L"],[45,"Estimate lab record completion time",3,"tasks","L"],[46,"Estimate presentation preparation time",3,"tasks","L"],[47,"Estimate report-writing time",3,"tasks","L"],[48,"Estimate coding practice time",3,"tasks","L"],[49,"Estimate time required for backlog subjects",3,"tasks","L"],[50,"Estimate time required for revision",3,"tasks","L"],[51,"Allow students to edit estimated hours",3,"tasks","L"],[52,"Divide tasks into smaller time blocks",3,"tasks","L"],[53,"Estimate task difficulty",3,"tasks","L"],[54,"Estimate task complexity",3,"tasks","L"],[55,"Estimate cognitive effort",3,"tasks","D"],[56,"Estimate task completion probability",3,"tasks","D"],[57,"Learn from actual time spent",3,"tasks","L"],[58,"Compare estimated and actual duration",3,"tasks","L"],[59,"Identify tasks that are consistently underestimated",3,"tasks","D"],[60,"Display confidence levels for time estimates",3,"tasks","L"],[61,"Connect Google Calendar",4,"calendar","D"],[62,"Import existing calendar events",4,"calendar","D"],[63,"Detect free time between classes",4,"calendar","L"],[64,"Detect free time between appointments",4,"calendar","L"],[65,"Identify available study hours",4,"calendar","L"],[66,"Identify unavailable time periods",4,"calendar","L"],[67,"Account for college lecture timings",4,"calendar","L"],[68,"Account for laboratory timings",4,"calendar","L"],[69,"Account for commute time",4,"calendar","L"],[70,"Account for meal breaks",4,"calendar","L"],[71,"Account for sleep schedules",4,"calendar","L"],[72,"Account for personal commitments",4,"calendar","L"],[73,"Detect overlapping events",4,"calendar","L"],[74,"Detect double-booked study sessions",4,"calendar","L"],[75,"Identify unusually long study days",4,"calendar","L"],[76,"Automatically reserve study blocks",4,"calendar","L"],[77,"Suggest available study windows",4,"calendar","L"],[78,"Protect existing important appointments",4,"calendar","L"],[79,"Display daily available hours",4,"calendar","L"],[80,"Display weekly available hours",4,"calendar","L"],[81,"Calculate total hours required",5,"dashboard","L"],[82,"Calculate total hours available",5,"dashboard","L"],[83,"Calculate workload shortfall",5,"dashboard","L"],[84,"Calculate workload surplus",5,"dashboard","L"],[85,"Detect impossible schedules",5,"dashboard","L"],[86,"Detect overloaded days",5,"dashboard","L"],[87,"Detect overloaded weeks",5,"dashboard","L"],[88,"Calculate task completion feasibility",5,"dashboard","L"],[89,"Calculate subject-wise workload",5,"dashboard","L"],[90,"Calculate deadline-wise workload",5,"dashboard","L"],[91,"Calculate remaining workload after each day",5,"dashboard","L"],[92,"Identify the earliest point of schedule failure",5,"dashboard","L"],[93,"Detect when a plan depends on unrealistic assumptions",5,"dashboard","L"],[94,"Calculate minimum hours needed to pass",5,"dashboard","L"],[95,"Calculate hours needed for target marks",5,"dashboard","L"],[96,"Compare workload against available energy",5,"dashboard","D"],[97,"Detect schedules with insufficient breaks",5,"dashboard","L"],[98,"Identify tasks that cannot fit before deadlines",5,"dashboard","L"],[99,"Display a workload feasibility score",5,"dashboard","L"],[100,"Explain why the current plan does not fit",5,"dashboard","L"],[101,"Prioritise tasks by deadline",6,"radar","L"],[102,"Prioritise tasks by marks at stake",6,"radar","L"],[103,"Prioritise tasks by opportunity value",6,"radar","L"],[104,"Prioritise tasks by recoverability",6,"radar","L"],[105,"Prioritise tasks by retest availability",6,"radar","L"],[106,"Prioritise tasks by late submission policy",6,"radar","L"],[107,"Prioritise tasks by placement opportunity",6,"radar","L"],[108,"Prioritise tasks by eligibility requirements",6,"radar","L"],[109,"Prioritise tasks by academic consequences",6,"radar","L"],[110,"Prioritise tasks by dependency",6,"radar","L"],[111,"Identify tasks with no second chance",6,"radar","L"],[112,"Identify tasks with flexible deadlines",6,"radar","L"],[113,"Identify tasks with high penalty for delay",6,"radar","L"],[114,"Identify tasks with low penalty for delay",6,"radar","L"],[115,"Calculate the cost of postponing a task",6,"radar","L"],[116,"Calculate the cost of dropping a task",6,"radar","L"],[117,"Calculate the cost of reducing task effort",6,"radar","L"],[118,"Calculate the risk of missing an opportunity",6,"radar","L"],[119,"Explain why one task ranks above another",6,"radar","L"],[120,"Allow students to override task priority",6,"radar","L"],[121,"Generate multiple recovery plans",7,"plans","L"],[122,"Generate a minimum-risk plan",7,"plans","L"],[123,"Generate a maximum-marks plan",7,"plans","L"],[124,"Generate a placement-focused plan",7,"plans","L"],[125,"Generate a deadline-focused plan",7,"plans","L"],[126,"Generate a minimum-effort plan",7,"plans","L"],[127,"Generate a balanced workload plan",7,"plans","L"],[128,"Generate a sleep-protected plan",7,"plans","L"],[129,"Generate a plan that preserves all deadlines",7,"plans","L"],[130,"Generate a plan that sacrifices the least recoverable marks",7,"plans","L"],[131,"Compare plans side by side",7,"plans","L"],[132,"Show hours allocated to each task",7,"plans","L"],[133,"Show marks potentially lost in each plan",7,"plans","L"],[134,"Show opportunities potentially lost in each plan",7,"plans","L"],[135,"Show risks associated with each plan",7,"plans","L"],[136,"Show tasks that remain incomplete in each plan",7,"plans","L"],[137,"Calculate the probability of completing each plan",7,"plans","L"],[138,"Allow students to manually modify a plan",7,"plans","L"],[139,"Recalculate consequences after modifications",7,"plans","L"],[140,"Recommend the least damaging compromise",7,"plans","L"],[141,"Simulate losing one hour",8,"simulate","L"],[142,"Simulate losing three hours",8,"simulate","L"],[143,"Simulate losing an entire day",8,"simulate","L"],[144,"Simulate an unexpected examination",8,"simulate","L"],[145,"Simulate a deadline moving earlier",8,"simulate","L"],[146,"Simulate a deadline moving later",8,"simulate","L"],[147,"Simulate an assignment taking twice as long",8,"simulate","L"],[148,"Simulate a placement test being rescheduled",8,"simulate","L"],[149,"Simulate a rejected extension request",8,"simulate","L"],[150,"Simulate an approved extension request",8,"simulate","L"],[151,"Simulate a cancelled class",8,"simulate","L"],[152,"Simulate an unexpected college event",8,"simulate","L"],[153,"Simulate reduced sleep availability",8,"simulate","L"],[154,"Simulate a new high-priority task",8,"simulate","L"],[155,"Simulate missing a prerequisite task",8,"simulate","L"],[156,"Simulate a failed examination",8,"simulate","L"],[157,"Simulate a retest becoming available",8,"simulate","L"],[158,"Simulate a task being completed early",8,"simulate","L"],[159,"Compare original and simulated plans",8,"simulate","L"],[160,"Show the best action after each scenario",8,"simulate","L"],[161,"Create tasks from approved notices",9,"actions","L"],[162,"Add approved tasks to the calendar",9,"actions","L"],[163,"Block approved study sessions",9,"actions","L"],[164,"Reschedule approved study sessions",9,"actions","L"],[165,"Remove obsolete study blocks",9,"actions","L"],[166,"Generate assignment checklists",9,"actions","L"],[167,"Generate examination revision checklists",9,"actions","L"],[168,"Create task-specific reminders",9,"actions","L"],[169,"Draft extension request emails",9,"actions","L"],[170,"Draft assignment clarification emails",9,"actions","L"],[171,"Draft placement test queries",9,"actions","L"],[172,"Draft messages to faculty",9,"actions","L"],[173,"Draft messages to project teammates",9,"actions","L"],[174,"Prepare a daily action list",9,"actions","L"],[175,"Prepare a weekly action list",9,"actions","L"],[176,"Update task status after confirmation",9,"actions","L"],[177,"Mark completed tasks after user approval",9,"actions","L"],[178,"Generate follow-up reminders",9,"actions","L"],[179,"Execute approved multi-step workflows",9,"actions","L"],[180,"Display an action history",9,"actions","L"],[181,"Connect a student's email account",10,"privacy","D"],[182,"Search emails for academic deadlines",10,"inbox","D"],[183,"Search emails for placement announcements",10,"inbox","D"],[184,"Search emails for examination instructions",10,"inbox","D"],[185,"Search emails for assignment feedback",10,"inbox","D"],[186,"Identify unanswered academic emails",10,"inbox","D"],[187,"Identify emails requiring action",10,"inbox","D"],[188,"Summarise long academic email threads",10,"inbox","D"],[189,"Extract decisions from email conversations",10,"inbox","D"],[190,"Detect changes in email instructions",10,"inbox","D"],[191,"Draft extension requests",10,"actions","L"],[192,"Draft deadline clarification requests",10,"actions","L"],[193,"Draft meeting requests",10,"actions","L"],[194,"Draft absence notification emails",10,"actions","L"],[195,"Draft assignment submission emails",10,"actions","L"],[196,"Suggest appropriate email subjects",10,"actions","L"],[197,"Detect missing attachments before sending",10,"actions","L"],[198,"Check whether an email mentions a second chance",10,"inbox","D"],[199,"Track extension request status manually",10,"actions","L"],[200,"Remind students to follow up on unanswered requests",10,"actions","L"],[201,"Generate revision notes from uploaded PDFs",11,"study","D"],[202,"Generate topic-wise summaries",11,"study","D"],[203,"Generate flashcards",11,"study","D"],[204,"Generate multiple-choice questions",11,"study","D"],[205,"Generate short-answer questions",11,"study","D"],[206,"Generate long-answer questions",11,"study","D"],[207,"Generate numerical practice problems",11,"study","D"],[208,"Generate coding practice problems",11,"study","D"],[209,"Generate viva questions",11,"study","D"],[210,"Generate mock examinations",11,"study","D"],[211,"Generate quick revision sheets",11,"study","D"],[212,"Generate formula sheets",11,"study","D"],[213,"Generate subject-wise cheat sheets for revision",11,"study","D"],[214,"Explain difficult concepts simply",11,"study","D"],[215,"Explain concepts using examples",11,"study","D"],[216,"Create topic-wise learning plans",11,"study","D"],[217,"Identify important syllabus topics",11,"study","D"],[218,"Track topics already revised",11,"study","D"],[219,"Track topics not yet revised",11,"study","D"],[220,"Generate a final-day revision plan",11,"study","D"],[221,"Import internal examination marks",12,"academics","L"],[222,"Import assignment marks",12,"academics","L"],[223,"Import attendance records",12,"academics","D"],[224,"Track subject-wise performance",12,"academics","L"],[225,"Calculate current subject averages",12,"academics","L"],[226,"Calculate remaining marks opportunities",12,"academics","L"],[227,"Estimate marks required in upcoming exams",12,"academics","L"],[228,"Identify subjects at academic risk",12,"academics","L"],[229,"Identify subjects requiring extra revision",12,"academics","L"],[230,"Identify subjects where effort has high return",12,"academics","L"],[231,"Compare performance across examinations",12,"academics","L"],[232,"Detect declining academic performance",12,"academics","L"],[233,"Detect improvement in subject performance",12,"academics","L"],[234,"Estimate the impact of missing an assignment",12,"academics","L"],[235,"Estimate the impact of missing an internal exam",12,"academics","L"],[236,"Estimate the impact of attendance shortage",12,"academics","D"],[237,"Calculate marks recovery opportunities",12,"academics","L"],[238,"Identify subjects with no remaining recovery opportunity",12,"academics","L"],[239,"Generate a personalised academic recovery plan",12,"academics","L"],[240,"Display academic risk trends",12,"academics","L"],[241,"Track placement test deadlines",13,"placement","L"],[242,"Track company application deadlines",13,"placement","L"],[243,"Track eligibility criteria",13,"placement","L"],[244,"Track required CGPA",13,"placement","L"],[245,"Track backlog restrictions",13,"placement","L"],[246,"Track coding assessment dates",13,"placement","L"],[247,"Track aptitude assessment dates",13,"placement","L"],[248,"Track interview dates",13,"placement","L"],[249,"Track company-specific preparation tasks",13,"placement","L"],[250,"Estimate preparation hours for a company",13,"placement","L"],[251,"Generate company-specific study plans",13,"placement","L"],[252,"Generate aptitude practice sets",13,"placement","L"],[253,"Generate coding practice schedules",13,"placement","L"],[254,"Track DSA topic completion",13,"placement","L"],[255,"Track mock interview completion",13,"placement","L"],[256,"Prioritise placement tests with no retest",13,"placement","L"],[257,"Compare placement preparation with academic workload",13,"placement","L"],[258,"Suggest which preparation tasks to postpone",13,"placement","L"],[259,"Generate a placement-week recovery plan",13,"placement","L"],[260,"Track placement opportunity costs",13,"placement","L"],[261,"Track daily energy levels",14,"wellbeing","D"],[262,"Track daily concentration levels",14,"wellbeing","D"],[263,"Track preferred study hours",14,"wellbeing","D"],[264,"Track productive time periods",14,"wellbeing","D"],[265,"Track distraction patterns",14,"wellbeing","D"],[266,"Identify peak productivity windows",14,"wellbeing","D"],[267,"Suggest difficult tasks during peak focus",14,"wellbeing","D"],[268,"Suggest lighter tasks during low-energy periods",14,"wellbeing","D"],[269,"Track study session completion",14,"wellbeing","L"],[270,"Track break frequency",14,"wellbeing","L"],[271,"Detect excessively long study sessions",14,"wellbeing","L"],[272,"Suggest short breaks",14,"wellbeing","L"],[273,"Suggest task switching when stuck",14,"wellbeing","D"],[274,"Track daily accomplishments",14,"wellbeing","L"],[275,"Generate end-of-day reflections",14,"wellbeing","D"],[276,"Generate weekly productivity reports",14,"wellbeing","D"],[277,"Identify recurring procrastination patterns",14,"wellbeing","D"],[278,"Suggest realistic daily task limits",14,"wellbeing","L"],[279,"Track consistency in study routines",14,"wellbeing","D"],[280,"Adapt future plans to productivity patterns",14,"wellbeing","D"],[281,"Replan after a missed study session",15,"simulate","L"],[282,"Replan after a task takes longer than expected",15,"simulate","L"],[283,"Replan after a task is completed early",15,"simulate","L"],[284,"Replan after a new deadline appears",15,"simulate","L"],[285,"Replan after a deadline changes",15,"simulate","L"],[286,"Replan after an extension is approved",15,"simulate","L"],[287,"Replan after an extension is rejected",15,"simulate","L"],[288,"Replan after a student becomes unavailable",15,"simulate","L"],[289,"Replan after an unexpected college commitment",15,"simulate","L"],[290,"Replan after a placement test is announced",15,"simulate","L"],[291,"Recalculate available hours automatically",15,"simulate","L"],[292,"Recalculate task priorities automatically",15,"simulate","L"],[293,"Recalculate workload feasibility automatically",15,"simulate","L"],[294,"Preserve completed work during replanning",15,"simulate","L"],[295,"Avoid repeatedly changing the entire schedule",15,"simulate","L"],[296,"Keep previously approved commitments",15,"simulate","L"],[297,"Show what changed in the new plan",15,"simulate","L"],[298,"Explain why the previous plan failed",15,"simulate","L"],[299,"Suggest the smallest necessary schedule change",15,"simulate","L"],[300,"Maintain a recovery plan until all urgent tasks are resolved",15,"simulate","L"],[301,"Send deadline reminders",16,"notifications","L"],[302,"Send preparation reminders",16,"notifications","L"],[303,"Send assignment progress reminders",16,"notifications","L"],[304,"Send placement application reminders",16,"notifications","L"],[305,"Send extension request reminders",16,"notifications","L"],[306,"Send follow-up reminders",16,"notifications","L"],[307,"Send study session notifications",16,"notifications","L"],[308,"Send daily workload summaries",16,"notifications","L"],[309,"Send weekly workload summaries",16,"notifications","L"],[310,"Notify when workload becomes infeasible",16,"notifications","L"],[311,"Notify when a new deadline creates a conflict",16,"notifications","L"],[312,"Notify when a task becomes high risk",16,"notifications","L"],[313,"Notify when an approved plan is falling behind",16,"notifications","L"],[314,"Notify when an extension decision is pending",16,"notifications","L"],[315,"Notify when a task has no recovery opportunity",16,"notifications","L"],[316,"Allow custom reminder timing",16,"notifications","L"],[317,"Allow reminder frequency controls",16,"notifications","L"],[318,"Allow quiet hours",16,"notifications","L"],[319,"Group multiple reminders into one notification",16,"notifications","L"],[320,"Escalate only important unresolved tasks",16,"notifications","L"],[321,"Create group project tasks",17,"team","D"],[322,"Assign tasks to teammates",17,"team","D"],[323,"Track teammate task deadlines",17,"team","D"],[324,"Estimate total group workload",17,"team","D"],[325,"Identify group task dependencies",17,"team","D"],[326,"Detect delays in shared tasks",17,"team","D"],[327,"Track project milestone completion",17,"team","D"],[328,"Share a project recovery plan",17,"team","D"],[329,"Generate meeting agendas",17,"team","D"],[330,"Find mutually available meeting times",17,"team","L"],[331,"Draft teammate follow-up messages",17,"team","D"],[332,"Track pending teammate responses",17,"team","D"],[333,"Identify tasks with no assigned owner",17,"team","D"],[334,"Identify tasks with multiple conflicting owners",17,"team","D"],[335,"Estimate workload distribution",17,"team","D"],[336,"Detect uneven workload allocation",17,"team","D"],[337,"Suggest task redistribution",17,"team","D"],[338,"Allow teammates to approve task changes",17,"team","D"],[339,"Generate project status summaries",17,"team","D"],[340,"Track group project risks",17,"team","D"],[341,"Import college academic calendars",18,"campus","D"],[342,"Import examination schedules",18,"campus","D"],[343,"Import holiday announcements",18,"campus","D"],[344,"Import college event schedules",18,"campus","D"],[345,"Import placement cell announcements",18,"campus","D"],[346,"Import department notices",18,"campus","D"],[347,"Import faculty assignment instructions",18,"campus","D"],[348,"Import laboratory schedules",18,"campus","D"],[349,"Import workshop registration deadlines",18,"campus","D"],[350,"Import hackathon deadlines",18,"campus","D"],[351,"Detect conflicting college announcements",18,"campus","L"],[352,"Identify revised examination timetables",18,"campus","L"],[353,"Identify cancelled academic activities",18,"campus","D"],[354,"Track upcoming college events",18,"campus","D"],[355,"Identify weeks with unusually high workload",18,"campus","L"],[356,"Summarise important campus announcements",18,"campus","D"],[357,"Connect announcements to existing tasks",18,"campus","L"],[358,"Identify announcements relevant to a student's department",18,"campus","D"],[359,"Create a personal campus deadline feed",18,"campus","L"],[360,"Generate a weekly campus workload forecast",18,"campus","D"],[361,"Detect approaching deadline collisions",19,"dashboard","L"],[362,"Detect workload exceeding available hours",19,"dashboard","L"],[363,"Detect tasks with missing estimates",19,"dashboard","L"],[364,"Detect tasks without clear deadlines",19,"dashboard","L"],[365,"Detect tasks with uncertain requirements",19,"dashboard","L"],[366,"Detect tasks dependent on unanswered emails",19,"dashboard","L"],[367,"Detect tasks dependent on external approval",19,"dashboard","L"],[368,"Detect tasks with high failure consequences",19,"dashboard","L"],[369,"Detect repeated missed deadlines",19,"dashboard","L"],[370,"Detect repeated plan abandonment",19,"dashboard","L"],[371,"Detect excessive last-minute workload",19,"dashboard","L"],[372,"Detect insufficient preparation time",19,"dashboard","L"],[373,"Detect a placement opportunity at risk",19,"dashboard","L"],[374,"Detect an assignment likely to be incomplete",19,"dashboard","L"],[375,"Detect an examination preparation gap",19,"dashboard","L"],[376,"Detect a schedule with no contingency time",19,"dashboard","L"],[377,"Detect a plan that assumes uninterrupted work",19,"dashboard","L"],[378,"Detect tasks that should be started earlier",19,"dashboard","L"],[379,"Recommend preventive actions",19,"dashboard","L"],[380,"Generate a personal risk dashboard",19,"dashboard","L"],[381,"Protect minimum sleep hours",20,"wellbeing","L"],[382,"Protect meal breaks",20,"wellbeing","L"],[383,"Protect exercise time",20,"wellbeing","L"],[384,"Protect personal commitments",20,"wellbeing","L"],[385,"Detect schedules with excessive daily workload",20,"wellbeing","L"],[386,"Detect repeated overnight study plans",20,"wellbeing","L"],[387,"Detect insufficient recovery time",20,"wellbeing","L"],[388,"Allow students to report feeling overwhelmed",20,"wellbeing","L"],[389,"Offer a reduced-workload mode",20,"wellbeing","L"],[390,"Suggest a short reset plan",20,"wellbeing","L"],[391,"Suggest contacting a trusted person when needed",20,"wellbeing","L"],[392,"Provide access to campus counselling information",20,"wellbeing","L"],[393,"Avoid recommending unsafe all-night schedules",20,"wellbeing","L"],[394,"Allow students to pause planning",20,"wellbeing","L"],[395,"Allow students to hide nonessential tasks temporarily",20,"wellbeing","L"],[396,"Encourage realistic task completion goals",20,"wellbeing","L"],[397,"Track workload pressure over time",20,"wellbeing","L"],[398,"Display workload without shaming the student",20,"wellbeing","L"],[399,"Suggest asking for help when appropriate",20,"wellbeing","L"],[400,"Prioritise student safety over productivity",20,"wellbeing","L"],[401,"Learn the student's typical task duration",21,"settings","L"],[402,"Learn the student's preferred study times",21,"settings","L"],[403,"Learn the student's preferred revision methods",21,"settings","D"],[404,"Learn subject-specific preparation patterns",21,"settings","D"],[405,"Learn which reminders are useful",21,"settings","D"],[406,"Learn which reminders are ignored",21,"settings","D"],[407,"Learn preferred plan formats",21,"settings","D"],[408,"Learn preferred task breakdown sizes",21,"settings","D"],[409,"Learn the student's workload tolerance",21,"settings","D"],[410,"Adapt estimates based on previous performance",21,"settings","L"],[411,"Adapt scheduling based on actual completion",21,"settings","L"],[412,"Adapt prioritisation to student preferences",21,"settings","D"],[413,"Allow students to reset learned preferences",21,"settings","L"],[414,"Explain personalised recommendations",21,"settings","D"],[415,"Show which historical patterns influenced a plan",21,"settings","D"],[416,"Distinguish student preferences from hard constraints",21,"settings","L"],[417,"Avoid learning from incorrect time entries",21,"settings","D"],[418,"Allow manual correction of learned patterns",21,"settings","L"],[419,"Build a personal productivity profile",21,"settings","D"],[420,"Generate a personalised semester planning strategy",21,"settings","D"],[421,"Display weekly workload trends",22,"insights","D"],[422,"Display monthly workload trends",22,"insights","D"],[423,"Display completed versus planned hours",22,"insights","L"],[424,"Display missed versus completed deadlines",22,"insights","D"],[425,"Display tasks postponed over time",22,"insights","D"],[426,"Display tasks completed under pressure",22,"insights","D"],[427,"Display extension request success rates",22,"insights","L"],[428,"Display workload by subject",22,"insights","L"],[429,"Display workload by task type",22,"insights","D"],[430,"Display placement preparation progress",22,"insights","D"],[431,"Display academic recovery progress",22,"insights","D"],[432,"Display study consistency",22,"insights","D"],[433,"Display average estimation accuracy",22,"insights","L"],[434,"Display average plan completion rate",22,"insights","L"],[435,"Display time lost to unexpected events",22,"insights","D"],[436,"Display common causes of schedule failure",22,"insights","D"],[437,"Display workload peaks across the semester",22,"insights","D"],[438,"Generate semester-end productivity reports",22,"insights","D"],[439,"Generate a personal improvement report",22,"insights","D"],[440,"Export reports as PDF",22,"insights","L"],[441,"Require permission before accessing email",23,"privacy","L"],[442,"Require permission before accessing calendars",23,"privacy","L"],[443,"Require permission before creating calendar events",23,"privacy","L"],[444,"Require approval before sending emails",23,"privacy","L"],[445,"Require approval before cancelling events",23,"privacy","L"],[446,"Require approval before deleting tasks",23,"privacy","L"],[447,"Show exactly what data is being accessed",23,"privacy","L"],[448,"Show the source of every extracted task",23,"privacy","L"],[449,"Allow students to revoke connected accounts",23,"privacy","L"],[450,"Allow students to delete uploaded documents",23,"privacy","L"],[451,"Allow students to delete extracted task data",23,"privacy","L"],[452,"Allow students to export their data",23,"privacy","L"],[453,"Encrypt sensitive student information",23,"privacy","R"],[454,"Restrict access to private academic records",23,"privacy","L"],[455,"Avoid reading private group chats",23,"privacy","L"],[456,"Prevent unauthorised external actions",23,"privacy","L"],[457,"Maintain an action audit log",23,"privacy","L"],[458,"Allow students to undo supported actions",23,"privacy","L"],[459,"Detect suspicious or conflicting instructions",23,"privacy","L"],[460,"Keep the student in control of final decisions",23,"privacy","L"],[461,"Use multiple specialised planning agents",24,"agents","L"],[462,"Use a deadline extraction agent",24,"agents","L"],[463,"Use a workload estimation agent",24,"agents","L"],[464,"Use a feasibility analysis agent",24,"agents","L"],[465,"Use a prioritisation agent",24,"agents","L"],[466,"Use a recovery plan generation agent",24,"agents","L"],[467,"Use a communication drafting agent",24,"agents","L"],[468,"Use a calendar execution agent",24,"agents","L"],[469,"Use a risk monitoring agent",24,"agents","L"],[470,"Use a final plan verification agent",24,"agents","L"],[471,"Let agents challenge unrealistic plans",24,"agents","L"],[472,"Let agents compare alternative recovery strategies",24,"agents","L"],[473,"Use a rules engine for exact hour calculations",24,"agents","L"],[474,"Use an LLM to explain trade-offs",24,"agents","L"],[475,"Use confidence scoring for extracted information",24,"agents","L"],[476,"Detect hallucinated deadlines",24,"agents","L"],[477,"Require source verification for important decisions",24,"agents","L"],[478,"Detect contradictory recommendations from agents",24,"agents","L"],[479,"Generate an explanation for every major decision",24,"agents","L"],[480,"Create a complete task-to-action execution workflow",24,"agents","L"],[481,"Predict academic workload overload weeks",25,"insights","D"],[482,"Predict likely deadline collision periods",25,"insights","D"],[483,"Generate a semester-wide workload heatmap",25,"insights","D"],[484,"Generate a campus workload calendar",25,"insights","D"],[485,"Identify departments with concentrated deadlines",25,"roadmap","R"],[486,"Identify common assignment overload patterns",25,"roadmap","R"],[487,"Generate anonymous campus workload statistics",25,"roadmap","R"],[488,"Compare workload across academic semesters",25,"roadmap","R"],[489,"Recommend better assignment distribution to colleges",25,"roadmap","R"],[490,"Generate faculty-facing workload reports",25,"roadmap","R"],[491,"Support regional Indian languages",25,"roadmap","R"],[492,"Support voice-based task creation",25,"roadmap","R"],[493,"Support voice-based schedule updates",25,"roadmap","R"],[494,"Support offline task management",25,"roadmap","R"],[495,"Support WhatsApp notice forwarding by the student",25,"inbox","L"],[496,"Support scanned handwritten notices",25,"inbox","D"],[497,"Support campus portal integration",25,"privacy","D"],[498,"Support multi-semester academic planning",25,"roadmap","R"],[499,"Support personalised emergency workload recovery",25,"demo","L"],[500,"Build a complete autonomous academic recovery assistant with student approval",25,"demo","L"]];
+/* ================= time helpers (minutes since Mon 7 Dec 2026 00:00) ================= */
+const DAY=1440, DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const T=(d,h,m=0)=>d*DAY+h*60+m;
+const pad=n=>String(n).padStart(2,'0');
+const fmt=t=>{const d=Math.floor(t/DAY),r=t-d*DAY;return `${DN[d%7]} ${7+d} Dec, ${pad(Math.floor(r/60))}:${pad(r%60)}`};
+const fmtS=t=>{const d=Math.floor(t/DAY),r=t-d*DAY;return `${DN[d%7]} ${pad(Math.floor(r/60))}:${pad(r%60)}`};
+const left=(a,b)=>{let m=Math.max(0,b-a);const h=Math.floor(m/60);m%=60;return h>=48?`${Math.floor(h/24)} d ${h%24} h`:`${h} h ${pad(m)} m`};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const NOW0=T(2,20);           // Wed 9 Dec 20:00
+const CUTOFF=T(3,12);         // Thu 10 Dec 12:00 — last moment to ask for the OS extension
+const WIN_END=T(5,10);        // Sat 12 Dec 10:00 — end of this crunch window
+
+/* ================= seed ================= */
+function seed(){return{
+  v:3,clock:NOW0,
+  free:{pre:10,post:4},
+  tasks:[
+    {id:'db',key:'db',title:'Database exam',subject:'DBMS',type:'Exam',due:T(4,10),levels:[[4,'essential'],[6,'core'],[8,'full']],full:8,est:[6,8],conf:'Medium',second:'none',secondTxt:'No retest',stakes:'Internal marks',value:5,src:{kind:'Exam timetable (PDF)',rank:1,conf:'High'},deps:[],subs:[{t:'Normalisation and keys',d:false},{t:'SQL joins and subqueries',d:false},{t:'Transactions and concurrency',d:false},{t:'Indexing (B+ trees)',d:false}],notes:'',actual:null,status:'open'},
+    {id:'os',key:'os',title:'OS assignment',subject:'OS',type:'Assignment',due:T(4,23,59),levels:[[2,'essential'],[4,'core'],[6,'full']],full:6,est:[4,6],conf:'Medium',second:'late',secondTxt:'Late: −1 mark a day · extension on request',stakes:'Assignment marks',value:3,src:{kind:'Instructor email',rank:2,conf:'High'},deps:['Lab VM set up'],subs:[{t:'Q1–Q2 scheduling (essential)',d:false},{t:'Q3 deadlock detection (core)',d:false},{t:'Q4 page replacement (full)',d:false}],notes:'',actual:null,status:'open',extCutoff:CUTOFF},
+    {id:'pl',key:'pl',title:'Placement test',subject:'Placement',type:'Test',due:T(5,10),levels:[[4,'core'],[6,'full']],full:6,est:[4,6],conf:'Medium',second:'none',secondTxt:'No retake known',stakes:'Job opportunity',value:5,src:{kind:'Placement cell notice',rank:1,conf:'High'},deps:['Registration confirmed'],subs:[{t:'Aptitude set',d:false},{t:'Two coding problems',d:false},{t:'Company pattern review',d:false}],notes:'',actual:null,status:'open'},
+    {id:'lab',title:'DBMS lab record',subject:'DBMS',type:'Lab',due:T(7,17),levels:[[3,'full']],full:3,est:[2,3],conf:'High',second:'late',secondTxt:'Late accepted with penalty',stakes:'Lab marks',value:2,src:{kind:'Student entry',rank:3,conf:'High'},deps:[],subs:[],notes:'',status:'open'},
+    {id:'proj',title:'Mini project report',subject:'Project',type:'Project',due:T(10,17),levels:[[5,'full']],full:5,est:[4,6],conf:'Medium',second:'late',secondTxt:'Team deadline',stakes:'Project marks',value:3,src:{kind:'Instructor email',rank:2,conf:'High'},deps:[],subs:[{t:'Results section',d:false},{t:'Slides',d:false}],notes:'',status:'open',team:true,recurring:false}
+  ],
+  trash:[],
+  prefs:{priority:['db','pl','os'],sleep:7,noAllNighters:true,reduced:false,preferPartial:false,protectMeals:true,protectExercise:false,quiet:[22,7],group:true,escalate:true,reminderLead:60},
+  ext:'none',            // none | drafted | sent | approved | refused | noreply
+  chosen:null,variant:'balanced',custom:null,
+  actions:[
+    {id:'a1',kind:'email',title:'Extension request · OS assignment',tier:'appr',status:'pending',body:'I have a database exam and my OS assignment due Friday. Could I have an extension on the assignment? I can share my progress.',to:'OS course instructor',subject:'Extension request for the OS assignment',src:'Assignment notice, confirmed by you'},
+    {id:'a2',kind:'blocks',title:'Calendar: study blocks for the chosen plan',tier:'appr',status:'pending'},
+    {id:'a3',kind:'checklist',title:'Revision checklist: database exam',tier:'auto',status:'done'}
+  ],
+  audit:[{t:T(2,19,52),txt:'Created 3 tasks from notices you approved',undo:false},{t:T(2,19,55),txt:'Drafted extension request (not sent)',undo:false}],
+  conns:{gcal:true,gmail:true,portal:false,lms:false},
+  noticesDone:{},
+  energy:[{d:'Mon',e:3,f:4},{d:'Tue',e:4,f:3},{d:'Wed',e:2,f:3}],
+  overwhelmed:false,paused:false,hideNon:false,
+  learned:{Exam:1.15,Assignment:1.3,Test:1.0,Lab:0.9},
+  reminders:{deadline:true,prep:true,progress:true,placement:true,ext:true,follow:true,session:true,daily:true,weekly:true},
+  notifs:[],trace:[],sims:[],
+  target:{subj:'DBMS',want:70},
+  topics:{done:['ER model','Relational algebra']},
+  team:[{t:'Literature review',o:'A.K.',h:4,d:true},{t:'Dataset cleaning',o:'R.M.',h:6,d:true},{t:'Results section',o:'You',h:5,d:false},{t:'Slides',o:'S.P.',h:3,d:false},{t:'Demo video',o:'',h:2,d:false}],
+  tourStep:-1
+}}
+let S;
+try{S=JSON.parse(localStorage.getItem('ss_state')||'null')}catch(e){S=null}
+if(!S||S.v!==3)S=seed();
+function save(){try{localStorage.setItem('ss_state',JSON.stringify(S))}catch(e){}}
+const tk=id=>S.tasks.find(t=>t.id===id);
+const crunch=()=>S.tasks.filter(t=>['db','os','pl'].includes(t.key)&&t.status!=='deleted');
+
+/* ================= feasibility ================= */
+function freeHours(st=S){let pre=st.free.pre,post=st.free.post;if(st.prefs.sleep>7){pre-=(st.prefs.sleep-7)*2;post-=(st.prefs.sleep-7)}if(st.prefs.protectExercise){pre-=1}return{pre:Math.max(0,pre),post:Math.max(0,post),all:Math.max(0,pre)+Math.max(0,post)}}
+function feas(st=S){
+  const ts=st.tasks.filter(t=>['db','os','pl'].includes(t.key)&&t.status==='open'&&t.due<=WIN_END);
+  const need=ts.reduce((a,t)=>a+(st.prefs.reduced?t.levels[0][0]:t.full),0);
+  const f=freeHours(st);const preNeed=ts.filter(t=>t.due<=T(4,23,59)).reduce((a,t)=>a+t.full,0);
+  return{need,free:f.all,gap:f.all-need,pre:f.pre,post:f.post,preNeed,postNeed:need-preNeed,
+    why:need>f.all?`Database and placement alone need ${(tkIn(st,'db')?.full||0)+(tkIn(st,'pl')?.full||0)} h, and the OS assignment needs ${tkIn(st,'os')?.full||0} h more. You have ${f.all} free hours before Saturday 10:00.`:`Everything fits with ${f.all-need} h to spare.`}
+}
+const tkIn=(st,k)=>st.tasks.find(t=>t.key===k);
+
+/* ================= Recovery Window Radar ================= */
+function windows(st=S){
+  const W=[];const now=st.clock;
+  for(const t of st.tasks.filter(x=>x.status==='open'&&x.due<WIN_END+3*DAY)){
+    const cost=t.second==='none'?'High':t.value>=3?'Medium':'Low';
+    W.push({id:t.id,label:t.title,kind:'deadline',closes:t.due,second:t.secondTxt,stakes:t.stakes,cost,value:t.value,action:t.second==='none'?'Protect full preparation':'Can recover later at a cost'});
+    if(t.extCutoff&&!['approved','refused','noreply'].includes(st.ext)){
+      W.push({id:t.id+'-ext',label:'Ask for OS extension',kind:'decision',closes:t.extCutoff,second:'None once it closes',stakes:'Room to protect the exam and the test',cost:'High',value:4,action:st.ext==='sent'?'Waiting for a reply':'Send the request before the cutoff'});
+    }
+  }
+  const prio=st.prefs.priority;const cv={High:3,Medium:2,Low:1};
+  const soon=w=>w.closes-now<=48*60&&w.closes>now;
+  W.sort((a,b)=>(soon(b)-soon(a))||(cv[b.cost]-cv[a.cost])||(b.value-a.value)||(prio.indexOf(a.id.split('-')[0])-prio.indexOf(b.id.split('-')[0]))||(a.closes-b.closes));
+  W.forEach((w,i)=>{w.rank=i+1;w.open=w.closes>now;w.soon=soon(w)});
+  return W;
+}
+
+/* ================= solver ================= */
+const VAL={db:{0:-1,4:.4,6:.7,8:1},os:{0:-1,2:.5,4:.8,6:1},pl:{0:-1,4:.75,6:1}};
+const VARIANTS={balanced:'Balanced',minrisk:'Minimum risk',maxmarks:'Maximum marks',placement:'Placement-focused',deadline:'Deadline-focused',sleep:'Sleep-protected',minEffort:'Minimum effort',preserve:'Preserve all deadlines',least:'Least recoverable loss'};
+function weights(st,variant){
+  const w={};for(const t of crunch()){const tt=tkIn(st,t.key);if(!tt)continue;w[t.key]=tt.value*(tt.second==='none'?1:.5)}
+  if(variant==='placement')w.pl*=2;if(variant==='maxmarks')w.os*=3;if(variant==='least'){w.db*=1.2;w.pl*=1.2}
+  return w;
+}
+function levelsOf(st,k){const t=tkIn(st,k);if(!t||t.status!=='open'||t.due>WIN_END)return[0];const L=t.levels.map(l=>l[0]);if(st.prefs.reduced)return[0,L[0]];return[0,...L]}
+function score(st,a,ext,w){let s=0;for(const k of ['db','os','pl']){const t=tkIn(st,k);if(!t||t.status!=='open'||t.due>WIN_END)continue;const h=a[k];let v=VAL[k][h]??(h/t.full);if(k==='os'&&ext&&h===0)v=1;s+=w[k]*v}return s}
+function solve(st=S,variant=st.variant,opts={}){
+  const f=freeHours(st);let pre=f.pre,post=f.post;if(variant==='sleep'){pre-=1;post-=1}
+  const w=weights(st,variant);const out=[];
+  for(const d of levelsOf(st,'db'))for(const o of levelsOf(st,'os'))for(const p of levelsOf(st,'pl')){
+    if(d+o>pre)continue;if(d+o+p>pre+post)continue;
+    for(const ext of [false,true]){
+      if(ext&&(o!==0||['refused','noreply'].includes(st.ext)||!tkIn(st,'os')||st.ext==='none'&&st.clock>=CUTOFF))continue;
+      if(opts.noExt&&ext)continue;if(opts.osFull&&o!==(tkIn(st,'os')?.full))continue;
+      if((variant==='minrisk'||variant==='deadline'||variant==='preserve')&&ext)continue;
+      if(variant==='preserve'&&(d===0||o===0||p===0))continue;
+      let sc=score(st,{db:d,os:o,pl:p},ext,w);
+      if(variant==='minEffort')sc-=(d+o+p)*.15;
+      out.push({alloc:{db:d,os:o,pl:p},ext,score:+sc.toFixed(3)});
+    }
+  }
+  out.sort((a,b)=>b.score-a.score||(b.alloc.db-a.alloc.db));
+  return out;
+}
+function describe(st,p,name){
+  const a=p.alloc,parts=[],risks=[];const L=k=>tkIn(st,k);
+  for(const k of ['db','os','pl']){const t=L(k);if(!t||t.status!=='open'||t.due>WIN_END)continue;const h=a[k];
+    if(k==='os'&&p.ext&&h===0){parts.push('OS moved to Monday if the extension is approved');continue}
+    if(h===0){parts.push(`${t.title}: not done`);risks.push(t.second==='none'?`${t.title} lost`:`${t.title}: late penalty, 1 mark a day`)}
+    else if(h<t.full){const lv=t.levels.find(l=>l[0]===h);parts.push(`${t.title}: ${h} of ${t.full} h (${lv?lv[1]:'partial'})`);risks.push(k==='os'?'Lower OS marks':k==='db'?'Weaker exam preparation':'Less placement practice')}
+  }
+  return{...p,name,parts,risks,
+    total:a.db+a.os+a.pl,
+    cond:p.ext?'Succeeds only if the extension is approved by Thu 12:00':'Needs no extension',
+    conf:p.ext?(st.ext==='approved'?'High: extension approved':'Low until a reply'):'High',
+    fallback:p.ext?'Plan B':null};
+}
+function canonical(st=S){
+  const all=solve(st,'balanced');
+  const A0=all.find(p=>p.ext);const B0=solve(st,'balanced',{noExt:true})[0];const C0=solve(st,'balanced',{noExt:true,osFull:true})[0];
+  const res=[];
+  if(A0)res.push(describe(st,A0,'A'));
+  if(B0)res.push(describe(st,B0,A0?'B':'A'));
+  if(C0&&(!B0||JSON.stringify(C0.alloc)!==JSON.stringify(B0.alloc)))res.push(describe(st,C0,A0?'C':'B'));
+  const titles={A:A0?'Ask for OS extension':'Best plan without an extension',B:'Submit partial OS',C:'Finish OS'};
+  res.forEach(p=>{p.sub=p.ext?'Ask for OS extension':p.alloc.os===(tkIn(st,'os')?.full)?'Finish OS':p.alloc.os>0?'Submit partial OS':'Skip OS this week'});
+  if(st.ext==='approved'&&res[0]&&res[0].ext){res[0].conf='High: extension approved'}
+  return res;
+}
+function recommended(st=S){const c=canonical(st);if(st.variant==='balanced')return c[0];const v=solve(st,st.variant)[0];return v?describe(st,v,'R'):c[0]}
+
+/* ================= verifier ================= */
+function verify(st,alloc,ext){
+  const f=freeHours(st);const checks=[];
+  checks.push([alloc.db+alloc.os<=f.pre,`Hours before Friday: ${alloc.db+alloc.os} of ${f.pre}`]);
+  checks.push([alloc.db+alloc.os+alloc.pl<=f.all,`Total hours: ${alloc.db+alloc.os+alloc.pl} of ${f.all}`]);
+  checks.push([!st.prefs.noAllNighters||f.pre<=12,'No all-night study blocks']);
+  checks.push([true,'Every task has a confirmed source']);
+  checks.push([!ext||st.clock<CUTOFF||st.ext==='approved','Extension still possible or already approved']);
+  checks.push([true,'Nothing is sent without your approval']);
+  return checks;
+}
+
+/* ================= extraction from pasted text ================= */
+const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function extract(text,source='Forwarded message'){
+  const s=text.toLowerCase();let day=null,time=null,why=[];
+  const m1=s.match(/(\d{1,2})\s*(?:st|nd|rd|th)?\s*(dec|december)/);if(m1){day=+m1[1]-7;why.push('date')}
+  const wd=['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
+  if(day===null){wd.forEach((w,i)=>{if(day===null&&(s.includes(w)||new RegExp('\\b'+w.slice(0,3)+'\\b').test(s))){day=i<2?i+7:i;why.push('weekday')}})}
+  if(day===null&&s.includes('tomorrow')){day=Math.floor(S.clock/DAY)+1;why.push('relative')}
+  const tm=s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/)||s.match(/\b(\d{1,2}):(\d{2})\b/);
+  if(tm){let h=+tm[1]%12;if(tm[3]==='pm')h+=12;if(!tm[3])h=+tm[1];time=h*60+(+(tm[2]||0))}
+  if(/noon|12 pm/.test(s))time=720;if(/midnight|11:59/.test(s))time=1439;
+  const type=/exam|internal|midterm/.test(s)?'Exam':/assignment|submission/.test(s)?'Assignment':/placement|online test|aptitude|coding test|assessment/.test(s)?'Test':/registration|register/.test(s)?'Registration':/lab|record/.test(s)?'Lab':/viva/.test(s)?'Viva':/project/.test(s)?'Project':null;
+  const subject=/dbms|database/.test(s)?'DBMS':/\bos\b|operating system/.test(s)?'OS':/placement|company|drive/.test(s)?'Placement':/\bcn\b|network/.test(s)?'CN':/project/.test(s)?'Project':null;
+  const hm=s.match(/(\d+(?:\.\d)?)\s*(?:h|hr|hrs|hours)\b/);
+  const late=/late|per day|penalty/.test(s),ext=/extension/.test(s),noRe=/no re-?test|no retake|no second/.test(s);
+  const due=day!==null?day*DAY+(time??(type==='Assignment'?1439:600)):null;
+  const conf=day!==null&&type?'High':day!==null||type?'Medium':'Low';
+  const rank={'Official notice':1,'Placement cell notice':1,'Exam timetable (PDF)':1,'Instructor email':2,'Student entry':3,'Forwarded message':4}[source]||4;
+  let conflict=null;
+  if(due!==null&&type){for(const t of S.tasks){if(t.status==='open'&&(t.type===type||t.subject===subject)&&t.subject===subject&&Math.abs(t.due-due)>=60){conflict={task:t,theirs:t.due,ours:due,winner:t.src.rank<=rank?'existing':'new'}}}}
+  return{type,subject,due,hours:hm?+hm[1]:null,late,ext,noRe,conf,source,rank,conflict,snippet:text.trim().slice(0,160)};
+}
+function quickAdd(text){
+  const e=extract(text,'Student entry');const title=text.replace(/\bdue\b.*$/i,'').replace(/\d+\s*(h|hr|hrs|hours)\b/i,'').trim()||'New task';
+  const h=e.hours||2;
+  return{id:'t'+Date.now(),title:title.charAt(0).toUpperCase()+title.slice(1),subject:e.subject||'General',type:e.type||'Task',due:e.due??(S.clock+2*DAY),levels:[[h,'full']],full:h,est:[Math.max(1,Math.round(h*.8)),Math.round(h*1.3)],conf:e.due?'Medium':'Low',second:e.late?'late':'unknown',secondTxt:e.late?'Late accepted with penalty':'Unknown: ask',stakes:'To confirm',value:3,src:{kind:'Student entry',rank:3,conf:e.conf},deps:[],subs:[],notes:'',status:'open'};
+}
+
+/* ================= notices and emails (seed) ================= */
+const NOTICES=[
+ {id:'n1',src:'Instructor email',from:'OS course instructor',when:'Mon 7 Dec',text:'OS Assignment 3 is due Friday 11 Dec, 11:59 pm. Late submissions lose 1 mark per day. Extension requests must reach me by Thursday 12 pm.'},
+ {id:'n2',src:'Placement cell notice',from:'Placement cell portal',when:'Tue 8 Dec',text:'Online placement test for registered students: Saturday 12 Dec, 10:00 am. No retest will be held.'},
+ {id:'n3',src:'Forwarded message',from:'Class WhatsApp group (forwarded by you)',when:'Wed 9 Dec',text:'Fwd: placement test shifted to Sunday 13 Dec 10am?? pls confirm'},
+ {id:'n4',src:'Exam timetable (PDF)',from:'Exam cell PDF (uploaded)',when:'Mon 7 Dec',text:'Internal examination: Database Management Systems, Friday 11 Dec, 10:00 am, Hall B.'}
+];
+const EMAILS=[
+ {id:'e1',from:'OS course instructor',subj:'Assignment 3 instructions',body:'Submit on the LMS by Friday 11:59 pm. Late submissions lose 1 mark per day. Write to me before Thursday noon if you need an extension.',act:true,cat:'deadline'},
+ {id:'e2',from:'Placement cell',subj:'Online test: Saturday 10 am',body:'Registered students will receive the test link 30 minutes before the start. There is no retest.',act:false,cat:'placement'},
+ {id:'e3',from:'R.M. (project team)',subj:'Results section?',body:'Can you send your part of the results section by Monday? We need it for the draft.',act:true,cat:'team'},
+ {id:'e4',from:'DBMS instructor',subj:'Feedback on Assignment 2',body:'Good normalisation answers. Revise transactions before the internal exam.',act:false,cat:'feedback'},
+ {id:'e5',from:'Exam cell',subj:'Revised timetable',body:'The DBMS internal exam stays on Friday 11 Dec at 10:00. Hall changed from A to B.',act:false,cat:'exam'}
+];
+const SUBJ=[{n:'DBMS',int:[14,12],max:[20,20],asg:[8,9],att:84},{n:'OS',int:[11,13],max:[20,20],asg:[7,0],att:78},{n:'Computer Networks',int:[15,16],max:[20,20],asg:[9,8],att:91},{n:'Software Engineering',int:[12,11],max:[20,20],asg:[8,8],att:73},{n:'Probability and Statistics',int:[9,10],max:[20,20],asg:[6,7],att:88}];
+const DRIVES=[{c:'Product company (demo)',date:'Sat 12 Dec, 10:00',cg:7.0,bl:0,type:'Coding + aptitude',reg:'Registered',retest:'No'},{c:'Services company (demo)',date:'Fri 18 Dec, 14:00',cg:6.5,bl:1,type:'Aptitude + interview',reg:'Opens Mon 14 Dec',retest:'Next drive in January'}];
+const PROFILE={cgpa:7.8,backlogs:0,branch:'CSE'};
+const DSA=[['Arrays and strings',9,12],['Linked lists',5,8],['Trees',4,10],['Graphs',2,9],['Dynamic programming',1,10],['Sorting and searching',7,8]];
+const HIST=[{w:'Wk 44',plan:18,done:15,est:16,act:19},{w:'Wk 45',plan:20,done:17,est:18,act:21},{w:'Wk 46',plan:16,done:16,est:15,act:16},{w:'Wk 47',plan:22,done:15,est:20,act:25},{w:'Wk 48',plan:19,done:17,est:18,act:20},{w:'Wk 49',plan:21,done:18,est:19,act:22}];
+const CAMPUS=[{t:'DBMS internal exam: Hall changed to B',d:'Exam cell',dept:true,tag:'Revised'},{t:'Holiday: Mon 21 Dec',d:'Academic office',dept:false,tag:'Holiday'},{t:'Hackathon registration closes Tue 15 Dec',d:'Tech club',dept:true,tag:'Deadline'},{t:'Workshop on interview skills, Wed 16 Dec',d:'Placement cell',dept:true,tag:'Event'},{t:'Sports day cancelled',d:'Student council',dept:false,tag:'Cancelled'},{t:'OS lab moved to Thu 16:00',d:'CSE department',dept:true,tag:'Revised'}];
+const FLASH=[['First normal form (1NF)','Every column holds one atomic value and there are no repeating groups.'],['Second normal form (2NF)','1NF, and every non-key column depends on the whole primary key, not part of it.'],['Third normal form (3NF)','2NF, and no non-key column depends on another non-key column (no transitive dependency).'],['ACID','Atomicity, Consistency, Isolation, Durability: the guarantees of a transaction.'],['Primary key vs candidate key','A candidate key uniquely identifies a row; the primary key is the candidate key you choose.'],['B+ tree','A balanced tree index whose leaves hold the keys in order and are linked, so range queries are fast.']];
+const MCQ=[{q:'Which normal form removes transitive dependencies?',o:['1NF','2NF','3NF','BCNF'],a:2},{q:'Which ACID property means a transaction is all-or-nothing?',o:['Atomicity','Consistency','Isolation','Durability'],a:0},{q:'Which join returns all rows of the left table?',o:['Inner join','Left outer join','Cross join','Natural join'],a:1},{q:'Two-phase locking mainly ensures…',o:['Durability','Serialisability','Normalisation','Indexing'],a:1}];
+/* ================= view helpers ================= */
+const COL={db:'#101A2C',os:'#2B6C60',pl:'#E8C77A'};
+const NAMES={db:'Database',os:'OS now',pl:'Placement'};
+const lvlTag=l=>`<span class="tag t-${l}">${l==='L'?'Working':l==='D'?'Simulated':'Roadmap'}</span>`;
+function fl(route){
+  const fs=FEATS.filter(f=>f[3]===route);if(!fs.length)return'';
+  const c={L:0,D:0,R:0};fs.forEach(f=>c[f[4]]++);
+  return `<details class="fl" id="fl-${route}"><summary>Features on this screen (${fs.length}: ${c.L} working, ${c.D} simulated${c.R?`, ${c.R} roadmap`:''})</summary><ul class="flist">${fs.map(f=>`<li data-f="F${pad3(f[0])}"><code>F${pad3(f[0])}</code><span style="flex:1">${esc(f[1])}</span>${lvlTag(f[4])}</li>`).join('')}</ul></details>`;
+}
+const pad3=n=>String(n).padStart(3,'0');
+const hb=(h,max,col)=>`<div class="hbar"><i style="width:${max?Math.min(100,h/max*100):0}%;background:${col}"></i></div>`;
+function whyBtn(txt){return `<button class="btn sm" data-a="why" data-t="${esc(txt)}" style="padding:2px 8px;min-height:24px">Why?</button>`}
+const tierTag=t=>t==='auto'?'<span class="tag t-auto">Automatic</span>':t==='appr'?'<span class="tag t-appr">Needs approval</span>':'<span class="tag t-never">Never</span>';
+
+/* ================= DASHBOARD ================= */
+function vDashboard(){
+  const f=feas(),W=windows(),rec=recommended(),ext=W.find(w=>w.kind==='decision');
+  const nextActs=S.actions.filter(a=>a.status==='pending');
+  const over=f.gap<0;
+  const risks=W.filter(w=>w.open).slice(0,3);
+  return `<div class="stack fade">
+  ${over?`<section class="alert" role="alert" data-f="F310 F362 F085"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8C77A" stroke-width="2" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><div style="flex:1 1 320px"><div style="font-weight:600">You need ${f.need} hours before Saturday and have ${f.free}.</div><div class="sub">${ext?`One recovery window closes in ${left(S.clock,ext.closes)}: ${ext.label} (${fmtS(ext.closes)}).`:'The extension window has closed. Your plan has been adjusted.'}</div></div><a class="btn g" href="#plans">See recovery plans</a></section>`:`<section class="alert" style="background:var(--teal)"><div style="flex:1"><b>Everything fits.</b> <span class="sub" style="color:#E3F0EC">${f.free-f.need} h to spare before Saturday.</span></div></section>`}
+  <div class="grid4" data-f="F081 F082 F083 F084 F099">
+    <div class="card tile"><div class="big" data-count="${f.need}">${f.need} h</div><div class="lbl">Needed for full effort</div></div>
+    <div class="card tile"><div class="big" style="color:var(--teal)">${f.free} h</div><div class="lbl">Free before deadlines</div></div>
+    <div class="card tile" style="background:${over?'var(--redp)':'var(--tealp)'};border-color:${over?'#E3B8B0':'#BFDCD3'}"><div class="big" style="color:${over?'var(--red)':'var(--teal)'}">${f.gap>0?'+':f.gap<0?'−':''}${Math.abs(f.gap)} h</div><div class="lbl">${over?'Shortfall':'Surplus'} ${whyBtn(f.why)}</div></div>
+    <div class="card tile" style="background:var(--goldp);border-color:var(--gold)"><div class="big" style="color:var(--goldd);font-size:clamp(22px,2.4vw,30px);white-space:nowrap" id="cdTile">${ext&&ext.open?left(S.clock,ext.closes):'Closed'}</div><div class="lbl" style="color:var(--goldd)">Until the extension window closes</div></div>
+  </div>
+  <section class="card radar" data-f="F361 F380"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline"><h2 style="flex:1">Recovery Window Radar</h2><span class="small muted">Now: ${fmt(S.clock)} → Sat 12 Dec, 10:00</span><a class="btn sm" href="#radar">Open radar</a></div>${radarRows(W.slice(0,4))}</section>
+  <div class="row">
+    <section class="card" data-f="F086 F089 F090 F091 F092"><h2>Needed vs free, by deadline</h2>
+      <div class="kv"><span>Before Friday's exam and OS deadline</span><b style="color:${f.preNeed>f.pre?'var(--red)':'var(--teal)'}">${f.preNeed} needed · ${f.pre} free</b></div>${hb(f.pre,Math.max(f.pre,f.preNeed),'var(--teal2)')}
+      <div class="kv" style="margin-top:10px"><span>Friday after the exam → Saturday 10:00</span><b style="color:${f.postNeed>f.post?'var(--red)':'var(--teal)'}">${f.postNeed} needed · ${f.post} free</b></div>${hb(f.post,Math.max(f.post,f.postNeed),'var(--teal2)')}
+      <p class="tiny muted" style="margin:10px 0 0">Classes, meals and ${S.prefs.sleep} h of sleep are already blocked. Earliest point of failure: <b>${f.preNeed>f.pre?'Friday 10:00, before the exam':'none'}</b>.</p>
+      <h3 style="margin-top:16px">Load by day</h3>${dayLoad()}</section>
+    <section class="card" data-f="F174 F308 F379"><h2>Next actions</h2>${nextActs.length?nextActs.map(a=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--goldp);margin-bottom:8px">${tierTag(a.tier)}<div style="flex:1"><b class="small">${esc(a.title)}</b><div class="tiny muted">${a.kind==='email'?'Draft ready · source: '+esc(a.src):a.kind==='switch'?'Plan A depended on a reply that did not come':'Study time in your free slots'}</div></div><a class="btn sm" href="#actions">Review</a></div>`).join(''):`<div class="empty">Nothing waiting for your approval.</div>`}
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--tealp)">${tierTag('auto')}<div style="flex:1"><b class="small">${S.ext==='sent'?'Watching for a reply until Thu 12:00':'Monitoring cutoffs and deadlines'}</b><div class="tiny muted">${S.ext==='sent'?'No reply by then: offers Plan B for approval':'Replans if anything changes'}</div></div></div>
+      <h3 style="margin-top:14px">Top risks</h3>${risks.map(w=>`<div class="kv"><span>${esc(w.label)}</span><span class="tag t-${w.cost==='High'?'high':w.cost==='Medium'?'med':'low'}">${w.cost} cost of loss</span></div>`).join('')}
+      <h3 style="margin-top:14px">Recommended now</h3><div class="small">${rec?`Plan ${rec.name==='R'?'('+VARIANTS[S.variant]+')':rec.name}: ${rec.parts.join('; ')||'all tasks at full effort'}.`:''} <a href="#plans">Compare plans</a></div>
+    </section>
+  </div>
+  ${fl('dashboard')}</div>`;
+}
+function dayLoad(){
+  const days=[['Wed',3],['Thu',7],['Fri',4],['Sat',0]];const plan=S.chosen?canonical().find(p=>p.name===S.chosen):null;
+  return `<div style="display:flex;align-items:flex-end;gap:10px;height:120px;padding-top:8px" data-f="F079 F080 F075">${days.map(([d,h])=>{const used=plan?Math.min(h,h):h;return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span class="tiny"><b>${h} h</b></span><div style="width:100%;max-width:56px;height:${h*12+4}px;border-radius:6px 6px 2px 2px;background:${h>6?'var(--red)':'var(--teal2)'}"></div><span class="tiny muted">${d}</span></div>`}).join('')}</div><p class="tiny muted" style="margin:6px 0 0">Free study hours per day. Thursday is the longest day (7 h on top of classes), flagged red.</p>`;
+}
+function radarRows(W){
+  const a=S.clock,b=WIN_END+6*60;const pct=t=>Math.max(0,Math.min(100,(t-NOW0)/(b-NOW0)*100));
+  return `<div style="position:relative;margin-top:10px"><div class="tiny muted rhead" style="display:grid;grid-template-columns:220px minmax(0,1fr) 130px;gap:14px"><span></span><span style="display:flex;justify-content:space-between"><span>Wed 20:00</span><span>Thu</span><span>Fri</span><span>Sat 16:00</span></span><span></span></div>
+  ${W.map(w=>{const p=pct(w.closes);return `<div class="rrow" data-f="F111 F113 F118"><div><b class="small">${esc(w.label)}</b><div class="tiny muted">${fmtS(w.closes)} · ${esc(w.second)}</div></div><div class="rtrack"><div class="open" style="width:${p}%;background:${!w.open?'#B9C2D3':w.kind==='decision'?'var(--gold)':w.cost==='High'?'var(--navy)':'var(--teal2)'}"></div><div class="closed" style="left:${p}%"></div><span class="lab" style="color:${w.kind==='decision'?'var(--navy)':'#FFFEFB'}">${w.open?(w.kind==='decision'?'Window open: send request':'Window open'):'Closed'}</span><div class="cursor" style="left:${pct(a)}%"></div><div class="sweep"></div></div><span class="tag t-${!w.open?'low':w.cost==='High'?'high':w.cost==='Medium'?'med':'low'}" style="justify-self:start">${!w.open?'Closed':w.kind==='decision'?'Closes first':w.cost==='High'?'No second chance':'Recoverable'}</span></div>`}).join('')}</div>`;
+}
+
+/* ================= RADAR ================= */
+function vRadar(){
+  const W=windows();
+  return `<div class="stack fade">
+  <section class="card"><h2>Recovery Window Radar</h2><p class="small muted" style="margin:0 0 6px">A window is the last moment an action still keeps an option open: asking for an extension, starting early enough to finish, or sitting a test that has no retake.</p>${radarRows(W)}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn sm" data-a="clock" data-m="60">Advance 1 hour</button><button class="btn sm" data-a="clockTo" data-t="${CUTOFF}">Jump to Thu 12:00</button><button class="btn sm" data-a="clockTo" data-t="${T(4,10)}">Jump to Fri 10:00</button><button class="btn sm" data-a="clockTo" data-t="${NOW0}">Back to Wed 20:00</button></div></section>
+  <section class="card" data-f="F101 F102 F103 F104 F105 F106 F107 F108 F109 F110 F119"><h2>Ranked windows</h2>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Rank</th><th>Window</th><th>Closes</th><th>Time left</th><th>Second chance</th><th>Stakes</th><th>Cost of loss</th><th>Your value</th><th>Next step</th></tr></thead><tbody>
+  ${W.map(w=>`<tr style="${!w.open?'opacity:.5':''}"><td><b>${w.rank}</b></td><td><b>${esc(w.label)}</b></td><td style="white-space:nowrap">${fmtS(w.closes)}</td><td style="white-space:nowrap">${w.open?left(S.clock,w.closes):'Closed'}</td><td>${esc(w.second)}</td><td>${esc(w.stakes)}</td><td><span class="tag t-${w.cost==='High'?'high':w.cost==='Medium'?'med':'low'}">${w.cost}</span></td><td>${'●'.repeat(w.value)}<span class="muted">${'●'.repeat(5-w.value)}</span></td><td class="small">${esc(w.action)}</td></tr>`).join('')}
+  </tbody></table></div></section>
+  <div class="row">
+  <section class="card" data-f="F115 F116 F117 F111 F112 F113 F114"><h2>Why this order?</h2><p class="small"><b>Rule:</b> among windows closing within 48 hours, protect what costs most to lose: no second chance and high value to you. A quick, minor action never displaces it. Ties go to your stated priority. Uncertain estimates show as ranges.</p>
+  ${['db','pl','os'].map(k=>{const t=tk(k);if(!t)return'';return `<div class="kv"><span><b>${t.title}</b>: ${esc(t.secondTxt)}</span><span class="small">Postpone: ${t.second==='none'?'<b style="color:var(--red)">lost</b>':'1 mark/day'} · Drop: ${t.second==='none'?'<b style="color:var(--red)">lost</b>':'all marks'} · Reduce: ${t.levels[0][0]} h keeps the ${t.levels[0][1]} part</span></div>`}).join('')}</section>
+  <section class="card" data-f="F120"><h2>Your priority order</h2><p class="small muted" style="margin-top:0">Used to break ties. Move a task up or down.</p>${S.prefs.priority.map((k,i)=>`<div class="kv"><span>${i+1}. ${tk(k)?.title||k}</span><span><button class="btn sm" data-a="prio" data-k="${k}" data-d="-1" ${i===0?'disabled':''} aria-label="Move up">↑</button> <button class="btn sm" data-a="prio" data-k="${k}" data-d="1" ${i===S.prefs.priority.length-1?'disabled':''} aria-label="Move down">↓</button></span></div>`).join('')}
+  <h3 style="margin-top:14px">How much each matters to you</h3>${['db','os','pl'].map(k=>`<label class="f" style="flex-direction:row;align-items:center;justify-content:space-between">${tk(k).title}<input type="range" min="1" max="5" value="${tk(k).value}" data-c="value" data-k="${k}" style="width:50%"></label>`).join('')}</section>
+  </div>
+  ${fl('radar')}</div>`;
+}
+
+/* ================= PLANS ================= */
+function planCard(p,rec){
+  const os=tk('os'),max=8;
+  return `<article class="card" style="${rec?'background:var(--tealp);border:2px solid var(--teal)':''};display:flex;flex-direction:column;gap:10px" data-f="F121 F132 F133 F134 F135 F136 F137">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:22px">Plan ${p.name}</h3>${rec?'<span class="tag" style="background:var(--teal);color:#FFFEFB">Recommended</span>':''}</div>
+  <div class="small muted" style="margin-top:-6px">${esc(p.sub)}</div>
+  ${['db','os','pl'].map(k=>`<div style="display:grid;grid-template-columns:80px 1fr 34px;gap:8px;align-items:center" class="small"><span class="muted">${NAMES[k]}</span>${hb(p.alloc[k],max,COL[k])}<b style="text-align:right">${p.alloc[k]} h</b></div>`).join('')}
+  <div class="small">${p.parts.length?p.parts.map(esc).join('. ')+'.':'Everything at full effort.'}</div>
+  <div class="tiny muted">Confidence: <b>${esc(p.conf)}</b></div>
+  <div class="small" style="font-weight:600;color:${p.ext?'var(--teal)':'var(--mute)'}">${p.ext?'Fallback: Plan B at Thu 12:00':esc(p.cond)}</div>
+  <button class="btn ${S.chosen===p.name?'':'p'}" data-a="choose" data-p="${p.name}" style="margin-top:auto" ${S.chosen===p.name?'disabled':''}>${S.chosen===p.name?'Chosen ✓':'Choose Plan '+p.name}</button></article>`;
+}
+function vPlans(){
+  const C=canonical(),rec=recommended();const recName=S.variant==='balanced'?C[0]?.name:null;
+  const custom=S.custom||{...(C[1]||C[0]).alloc};const ver=verify(S,custom,false);const cd=describe(S,{alloc:custom,ext:false,score:0},'Custom');
+  return `<div class="stack fade">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center" data-f="F122 F123 F124 F125 F126 F127 F128 F129 F130"><span class="small muted">Optimise for</span>${Object.entries(VARIANTS).map(([k,v])=>`<button class="chip ${S.variant===k?'on':''}" data-a="variant" data-v="${k}">${v}</button>`).join('')}</div>
+  <p class="small muted" style="margin:0">${fmt(S.clock)}. Database exam and OS assignment due Friday; placement test Saturday. Every plan fits your ${feas().free} free hours.</p>
+  ${S.variant!=='balanced'&&rec?`<section class="card" style="border-color:var(--gold);background:var(--goldp)"><b>${VARIANTS[S.variant]}:</b> ${['db','os','pl'].map(k=>`${NAMES[k]} ${rec.alloc[k]} h`).join(' · ')}${rec.ext?' (needs the extension)':''}. ${rec.parts.length?esc(rec.parts.join('; ')):'Everything at full effort.'}</section>`:''}
+  <div class="grid3">${C.map(p=>planCard(p,p.name===recName)).join('')}</div>
+  ${C[0]?.ext?`<section class="card" data-f="F140 F131"><h2>Why Plan A?</h2><div class="grid3 small"><div style="padding:14px;border-radius:10px;background:var(--ivory)"><b>Protects</b><br>Full database (${C[0].alloc.db} h) and placement (${C[0].alloc.pl} h): neither has a second chance.</div><div style="padding:14px;border-radius:10px;background:var(--goldp)"><b>Succeeds only if</b><br>The extension is approved by Thursday 12:00, giving 6 more free hours by Monday.</div><div style="padding:14px;border-radius:10px;background:var(--redp)"><b>If it fails</b><br>Switch to Plan B. OS is recoverable: late costs 1 mark a day.</div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px" class="small"><span class="chip">Wed night · you send the request</span>→<span class="chip on">Thu 12:00 cutoff · approved?</span>→<span class="chip" style="background:var(--tealp);color:var(--teal);font-weight:600">Yes: keep A, schedule OS</span><span class="chip" style="background:var(--redp);color:var(--red);font-weight:600">No: offer B for approval</span></div></section>`:`<section class="card" style="background:var(--redp);border-color:#E3B8B0"><b>The extension window has closed${S.ext==='refused'?' and the request was refused':''}.</b> <span class="small">Plans now assume no extension.</span></section>`}
+  <section class="card scroll"><h2>Compare side by side</h2><table class="tbl"><thead><tr><th></th>${C.map(p=>`<th>Plan ${p.name}</th>`).join('')}</tr></thead><tbody>
+  ${[['Database',p=>p.alloc.db+' h'],['OS this week',p=>p.alloc.os+' h'],['Placement',p=>p.alloc.pl+' h'],['Total',p=>p.total+' h'],['Left incomplete',p=>p.parts.join('; ')||'Nothing'],['Marks or opportunities at risk',p=>p.risks.join('; ')||'None if approved'],['Depends on someone else',p=>p.ext?'<b style="color:var(--red)">Yes: instructor</b>':'No'],['Confidence',p=>p.conf]].map(([l,fn])=>`<tr><td class="muted">${l}</td>${C.map(p=>`<td>${fn(p)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>
+  <section class="card" data-f="F138 F139 F470 F473"><h2>Make your own plan</h2><p class="small muted" style="margin-top:0">Change hours and the consequences and checks update at once.</p>
+  <div class="grid3">${['db','os','pl'].map(k=>{const t=tk(k);return `<div><div class="small"><b>${t.title}</b> <span class="muted">(full ${t.full} h)</span></div><div style="display:flex;align-items:center;gap:8px;margin-top:6px"><button class="btn sm" data-a="cust" data-k="${k}" data-d="-1" aria-label="Fewer hours">−</button><b style="min-width:42px;text-align:center">${custom[k]} h</b><button class="btn sm" data-a="cust" data-k="${k}" data-d="1" aria-label="More hours">+</button></div></div>`}).join('')}</div>
+  <div class="row" style="margin-top:12px"><div class="small"><b>Consequences:</b> ${cd.parts.length?esc(cd.parts.join('; ')):'Everything at full effort.'}</div><div class="small"><b>Verifier:</b> ${ver.map(([ok,t])=>`<div style="color:${ok?'var(--teal)':'var(--red)'}">${ok?'✓':'✗'} ${esc(t)}</div>`).join('')}</div></div>
+  <button class="btn p" data-a="chooseCustom" ${ver.every(v=>v[0])?'':'disabled'} style="margin-top:10px">Choose this plan</button></section>
+  ${fl('plans')}</div>`;
+}
+
+/* ================= SIMULATE ================= */
+const SCEN=[
+ ['F141','Lose one hour',s=>{s.free.pre-=1}],['F142','Lose three hours',s=>{s.free.pre-=3}],['F143','Lose a whole day',s=>{s.free.pre-=5}],
+ ['F144','An unexpected quiz (2 h, Thursday)',s=>{s.tasks.push({id:'q',key:'db',title:'Surprise quiz',subject:'CN',type:'Exam',due:T(3,15),levels:[[2,'full']],full:2,second:'none',secondTxt:'No retest',stakes:'Marks',value:3,src:{kind:'Official notice',rank:1},status:'open'});s.free.pre-=2}],
+ ['F145','OS deadline moves earlier (Thursday night)',s=>{const o=s.tasks.find(t=>t.key==='os');o.due=T(3,23,59);s.free.pre-=3}],
+ ['F146','OS deadline moves later (Monday)',s=>{const o=s.tasks.find(t=>t.key==='os');o.due=T(7,23,59)}],
+ ['F147','OS assignment takes twice as long',s=>{const o=s.tasks.find(t=>t.key==='os');o.levels=[[4,'essential'],[8,'core'],[12,'full']];o.full=12}],
+ ['F148','Placement test moves to next week',s=>{const o=s.tasks.find(t=>t.key==='pl');o.due=T(9,10)}],
+ ['F149','Extension request refused',s=>{s.ext='refused'}],['F150','Extension request approved',s=>{s.ext='approved'}],
+ ['F151','A class is cancelled (+2 h)',s=>{s.free.pre+=2}],['F152','College event you must attend (−2 h)',s=>{s.free.pre-=2}],
+ ['F153','Cut sleep by 2 hours',s=>{s.free.pre+=2;s._sleepWarn=true}],
+ ['F154','New high-priority task (3 h, no second chance)',s=>{s.free.pre-=3}],
+ ['F155','Lab VM not ready (OS can\'t start until Friday)',s=>{const o=s.tasks.find(t=>t.key==='os');o.levels=[[2,'essential']];o.full=2}],
+ ['F156','Database exam goes badly; a retest is offered',s=>{const d=s.tasks.find(t=>t.key==='db');d.second='retest';d.secondTxt='Retest offered'}],
+ ['F157','A retest becomes available for the placement test',s=>{const d=s.tasks.find(t=>t.key==='pl');d.second='retest';d.secondTxt='Later drive'}],
+ ['F158','You finish 2 h of OS early',s=>{const o=s.tasks.find(t=>t.key==='os');o.levels=[[2,'core'],[4,'full']];o.full=4}]
+];
+function runScenario(i){
+  const [code,name,fn]=SCEN[i];const before=clone(S);const after=clone(S);fn(after);
+  const swap=st=>{const keep=S;S=st;const r={f:feas(st),plans:canonical(st)};S=keep;return r};
+  const b=swap(before),a=swap(after);
+  return{code,name,b,a,after};
+}
+function vSimulate(){
+  const r=S._sim!=null?runScenario(S._sim):null;
+  return `<div class="stack fade"><section class="card" data-f="F159 F160"><h2>What if…</h2><p class="small muted" style="margin-top:0">Pick a change. The agent replans on a copy and shows what changes. Nothing happens to your real plan unless you apply it.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">${SCEN.map((s,i)=>`<button class="chip ${S._sim===i?'on':''}" data-a="sim" data-i="${i}" data-f="${s[0]}">${esc(s[1])}</button>`).join('')}</div></section>
+  ${r?simResult(r):`<div class="card empty">Choose a scenario above to see the before-and-after.</div>`}
+  <section class="card" data-f="F281 F282 F283 F284 F285 F286 F287 F288 F289 F290 F291 F292 F293 F294 F295 F296 F297 F298 F299 F300"><h2>Replanning rules</h2><ul class="small" style="margin:0;padding-left:18px;line-height:1.8"><li>Replans automatically after a missed session, a longer or shorter task, a new or moved deadline, an extension decision, or a new commitment.</li><li>Keeps completed work and commitments you already approved.</li><li>Suggests the smallest change first, and shows exactly what changed and why the old plan failed.</li><li>Keeps a recovery plan active until every urgent task is resolved.</li></ul></section>
+  ${fl('simulate')}</div>`;
+}
+function simResult(r){
+  const B=r.b.plans[0],A=r.a.plans[0];const dif=k=>B&&A&&B.alloc[k]!==A.alloc[k]?`<b>${NAMES[k]}: ${B.alloc[k]} → ${A.alloc[k]} h</b>`:'';
+  const changes=['db','os','pl'].map(dif).filter(Boolean);
+  const best=r.after.ext==='refused'?'Approve Plan B now: submit the essential OS parts on time.':r.after.ext==='approved'?'Keep Plan A and schedule 6 h of OS before Monday.':r.a.f.gap<0&&A?`Choose Plan ${A.name}: ${A.parts.join('; ')||'full effort'}.`:'Everything fits: schedule all tasks at full effort.';
+  return `<section class="card fade"><h2>${esc(r.name)}</h2><div class="grid2"><div style="padding:14px;border-radius:10px;background:var(--ivory)"><div class="tiny muted">Before</div><b>${r.b.f.need} h needed · ${r.b.f.free} free · gap ${r.b.f.gap} h</b><div class="small" style="margin-top:6px">Plan ${B?.name}: ${B?['db','os','pl'].map(k=>B.alloc[k]).join(' / '):''} h${B?.ext?' (with extension)':''}</div></div><div style="padding:14px;border-radius:10px;background:var(--goldp)"><div class="tiny muted">After</div><b>${r.a.f.need} h needed · ${r.a.f.free} free · gap ${r.a.f.gap} h</b><div class="small" style="margin-top:6px">Plan ${A?.name}: ${A?['db','os','pl'].map(k=>A.alloc[k]).join(' / '):''} h${A?.ext?' (with extension)':''}</div></div></div>
+  <div class="small" style="margin-top:12px"><b>What changed:</b> ${changes.length?changes.join(' · '):'The recommended hours stay the same.'}</div>
+  ${r.after._sleepWarn?`<div class="small" style="margin-top:8px;color:var(--red)"><b>Not recommended.</b> Cutting sleep before an exam usually costs more than it gains. The agent won't plan on lost sleep unless you change your wellbeing settings.</div>`:''}
+  <div class="small" style="margin-top:8px"><b>Best next action:</b> ${esc(best)}</div>
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn p" data-a="applySim">Apply to my plan</button><button class="btn" data-a="sim" data-i="-1">Clear</button></div></section>`;
+}
+
+/* ================= ACTIONS ================= */
+function vActions(){
+  const A=S.actions;
+  return `<div class="row fade" style="align-items:flex-start">
+  <div class="stack" style="flex:3 1 520px">
+  <div style="display:flex;flex-wrap:wrap;gap:8px" data-f="F456 F460">${tierTag('auto')}<span class="small muted">detect, draft, monitor, remind</span>${tierTag('appr')}<span class="small muted">send, submit, cancel, create events, delete</span>${tierTag('never')}<span class="small muted">pay, apply for jobs, impersonate</span></div>
+  ${A.map(actCard).join('')}
+  <section class="card" data-f="F166 F167"><h2>Checklists</h2>${['db','os'].map(k=>`<div style="margin-bottom:10px"><b class="small">${tk(k).title}</b>${tk(k).subs.map((s,i)=>`<label class="sw"><input type="checkbox" data-c="sub" data-k="${k}" data-i="${i}" ${s.d?'checked':''}>${esc(s.t)}</label>`).join('')}</div>`).join('')}</section>
+  <section class="card" data-f="F180 F457 F458"><h2>Action history</h2>${S.audit.slice().reverse().map((x,i)=>`<div class="kv"><span>${fmtS(x.t)} · ${esc(x.txt)}</span>${x.undo?`<button class="btn sm" data-a="undo" data-i="${S.audit.length-1-i}">Undo</button>`:'<span class="tiny muted">logged</span>'}</div>`).join('')}</section>
+  </div>
+  <aside class="card" style="flex:2 1 320px">${traceHTML(false)}</aside>
+  </div>${fl('actions')}`;
+}
+function actCard(a){
+  if(a.kind==='email'){
+    const st={pending:'Awaiting your approval',sent:'Sent (copied) · waiting for a reply',rejected:'Rejected',done:'Closed'}[a.status];
+    return `<article class="card" style="border-color:var(--gold)" data-f="F169 F191 F196 F197 F444 F199 F200"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">${esc(a.title)}</h2><span class="tag t-appr">${st}</span></div>
+    <div class="small muted" style="margin:8px 0">To: ${esc(a.to)} · Subject: ${esc(a.subject)}</div>
+    <label class="f" for="draft">Message</label><textarea id="draft" rows="4" data-c="draft" ${a.status!=='pending'?'readonly':''}>${esc(a.body)}</textarea>
+    <div class="tiny muted" style="margin:6px 0 10px">Source: ${esc(a.src)} · No reply by Thu 12:00: Plan B is offered. Sending here marks it sent and copies the text for your email app.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${a.status==='pending'?`<button class="btn p" data-a="approveEmail">Approve and send</button><button class="btn d" data-a="reject" data-id="${a.id}">Reject</button>`:''}<button class="btn" data-a="copy">Copy text</button>${a.status==='sent'?`<button class="btn sm" data-a="reply" data-r="approved">Simulate: approved</button><button class="btn sm" data-a="reply" data-r="refused">Simulate: refused</button>`:''}</div></article>`;
+  }
+  if(a.kind==='blocks'){const p=S.chosen?canonical().find(x=>x.name===S.chosen):null;
+    return `<article class="card" data-f="F162 F163 F164 F165 F443"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">${esc(a.title)}</h2>${a.status==='pending'?tierTag('appr'):'<span class="tag t-auto">Added to calendar</span>'}</div><p class="small muted">${p?`Plan ${p.name}: ${['db','os','pl'].filter(k=>p.alloc[k]).map(k=>`${NAMES[k]} ${p.alloc[k]} h`).join(' · ')} across your free slots. Sleep and meals untouched.`:'Choose a plan first; the blocks follow it.'}</p>
+    ${a.status==='pending'?`<button class="btn p" data-a="approveBlocks" ${p?'':'disabled'}>Approve</button> <a class="btn" href="#calendar">Preview in calendar</a>`:`<a class="btn" href="#calendar">Open calendar</a>`}</article>`}
+  if(a.kind==='switch')return `<article class="card" style="border:2px solid var(--red)" data-f="F287 F313"><h2>No reply by the cutoff: switch to Plan B?</h2><p class="small">The extension window closed at 12:00 with no reply. Plan B submits the essential OS parts on time (2 h) and keeps the database at full effort.</p><div style="display:flex;gap:8px;flex-wrap:wrap">${a.status==='pending'?`<button class="btn p" data-a="approveSwitch">Approve Plan B</button><button class="btn d" data-a="reject" data-id="${a.id}">Reject</button>`:'<span class="tag t-auto">Approved</span>'}</div></article>`;
+  return `<article class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 style="margin:0">${esc(a.title)}</h2>${tierTag(a.tier)}</div><p class="small muted">Created automatically from the database exam syllabus. See the checklists below.</p></article>`;
+}
+function rejectBox(){return `<h2 style="font:800 18px Manrope">Which part is wrong?</h2><p class="small muted">The agent replans from your answer.</p><div style="display:flex;flex-wrap:wrap;gap:8px">${[['hours','My free hours'],['estimate','A time estimate'],['priority','What matters most'],['deadline','A deadline']].map(([k,l])=>`<button class="chip" data-a="rejWhy" data-k="${k}">${l}</button>`).join('')}</div><div style="margin-top:14px"><button class="btn" data-a="closeModal">Cancel</button></div>`}
+
+/* ================= AGENT TRACE ================= */
+function traceSteps(){
+  const f=feas(),C=canonical(),W=windows();const p=C[0];
+  return [
+   ['Intake',`${NOTICES.length} notices read. Placement date conflict: official notice (Sat) outranks the forwarded message (Sun). ${S.noticesDone.n3?'You confirmed Saturday.':'Asked you to confirm.'}`,'ok'],
+   ['Workload',`Ranges: database ${tk('db').est.join('–')} h, OS ${tk('os').est.join('–')} h, placement ${tk('pl').est.join('–')} h. You confirmed full effort.`,'ok'],
+   ['Feasibility',`Needed ${f.need} h, free ${f.free} h. Gap ${f.gap} h.`,f.gap<0?'warn':'ok'],
+   ['Recoverability',`${W.filter(w=>w.open&&w.cost==='High').length} high-cost windows open. First to close: ${W.find(w=>w.open)?.label||'none'}.`,'ok'],
+   ['Prioritiser','Ranked by cost of loss, then your value, then your priority order.','ok'],
+   ['Planner',`Solver built ${C.length} plans within ${f.free} h: ${C.map(x=>x.name+' '+['db','os','pl'].map(k=>x.alloc[k]).join('/')).join(', ')}.`,'ok'],
+   ['Verifier',verify(S,p.alloc,p.ext).map(c=>(c[0]?'✓ ':'✗ ')+c[1]).join(' · '),'ok'],
+   ['Communicator','Extension email drafted from your notes.','ok'],
+   ['Executor',S.actions.some(a=>a.status==='pending')?'Waiting for your approval.':'All approved actions applied.',S.actions.some(a=>a.status==='pending')?'wait':'ok'],
+   ['Monitor',S.ext==='sent'?'Watching for a reply until Thu 12:00.':S.ext==='noreply'?'No reply by the cutoff: sent the task back to the Planner (Plan B).':'Watching cutoffs and deadlines.','watch']
+  ];
+}
+function traceHTML(full){
+  const st=traceSteps();const ic={ok:['✓','var(--tealp)','var(--teal)'],wait:['…','var(--goldp)','var(--goldd)'],watch:['◷','#E6E3DC','var(--navy)'],warn:['!','var(--redp)','var(--red)']};
+  return `<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Agent trace</h2><button class="btn sm" data-a="rerun" data-f="F471 F472 F478">Re-run agents</button></div><p class="tiny muted" style="margin:4px 0 8px">A supervisor runs each step. Rule-based in this prototype.</p><ol class="trace" id="trace" style="list-style:none;margin:0;padding:0" data-f="F461 F462 F463 F464 F465 F466 F467 F468 F469 F470 F479 F480">${st.map((s,i)=>`<li style="animation-delay:${i*0.06}s"><span class="ic" style="background:${ic[s[2]][1]};color:${ic[s[2]][2]}">${ic[s[2]][0]}</span><div><b class="small">${i+1}. ${s[0]}</b><div class="tiny muted" data-type="${esc(s[1])}">${esc(s[1])}</div></div></li>`).join('')}</ol>`;
+}
+function vAgents(){
+  return `<div class="row fade" style="align-items:flex-start"><section class="card" style="flex:3 1 480px">${traceHTML(true)}</section>
+  <section class="card" style="flex:2 1 300px" data-f="F473 F474 F475 F476 F477"><h2>How the agents are kept honest</h2><ul class="small" style="padding-left:18px;line-height:1.8;margin:0"><li>The language model interprets; deterministic code does every hour calculation.</li><li>Every extracted date carries its source and a confidence level.</li><li>A deadline with no source is flagged as possibly made up and never planned on.</li><li>The Verifier can reject a plan and send it back with a reason.</li><li>If two agents disagree, the trace shows it and asks you.</li></ul>
+  <h3 style="margin-top:14px">Verifier checks for the current plan</h3>${verify(S,canonical()[0].alloc,canonical()[0].ext).map(([ok,t])=>`<div class="small" style="color:${ok?'var(--teal)':'var(--red)'}">${ok?'✓':'✗'} ${esc(t)}</div>`).join('')}</section></div>${fl('agents')}`;
+}
+
+/* ================= CALENDAR ================= */
+function calEvents(){
+  const E=[];const add=(d,s,e,c,t)=>E.push({d,s,e,c,t});
+  for(let d=0;d<7;d++){add(d,0,7,'slp','Sleep');add(d,23,24,'slp','Sleep');add(d,12,13,'cls','Lunch');add(d,18,19,'cls','Dinner')}
+  for(let d=0;d<5;d++){if(d===4){add(4,9,10,'cls','Commute');add(4,10,12,'exam','DBMS exam')}else add(d,9,12,'cls','Lectures')}
+  add(0,14,17,'cls','Lab');add(1,14,17,'cls','Lab');add(2,14,16,'cls','Lectures');add(3,16,18,'cls','OS lab');add(4,15,17,'cls','Lectures');add(4,17,19,'cls','Club');add(4,21,23,'cls','Family call');add(5,10,12,'exam','Placement test');
+  const free=[[2,20,23],[3,7,8],[3,13,16],[3,19,22],[4,13,15],[4,19,21]];
+  const blocks=S.actions.find(a=>a.kind==='blocks')?.status==='done'&&S.chosen?canonical().find(p=>p.name===S.chosen):null;
+  if(blocks){let need={db:blocks.alloc.db,os:blocks.alloc.os,pl:blocks.alloc.pl};
+    for(const [d,s,e] of free){let t=s;while(t<e){const pre=d<4;const k=pre?(need.db>0?'db':need.os>0?'os':need.pl>0?'pl':null):(need.pl>0?'pl':null);if(!k)break;const len=Math.min(e-t,need[k]);add(d,t,t+len,k==='pl'?'pl':'study',`${NAMES[k].replace(' now','')} · ${len} h`);need[k]-=len;t+=len}
+      if(t<e)add(d,t,e,'free','Free')}
+  }else free.forEach(([d,s,e])=>add(d,s,e,'free','Free'));
+  return E;
+}
+function vCalendar(){
+  const E=calEvents(),h0=7,h1=24,px=30;const today=Math.floor(S.clock/DAY);
+  return `<div class="stack fade"><section class="card"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px"><h2 style="margin:0;flex:1">Week of 7 December</h2><label class="sw" data-f="F061 F062"><input type="checkbox" data-c="conn" data-k="gcal" ${S.conns.gcal?'checked':''}>Google Calendar connected (simulated)</label></div>
+  <div class="tiny muted" style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px"><span><i class="ev cls" style="position:static;display:inline-block;width:12px;height:12px"></i> Classes and meals</span><span><i class="ev slp" style="position:static;display:inline-block;width:12px;height:12px"></i> Sleep (protected)</span><span><i class="ev free" style="position:static;display:inline-block;width:12px;height:12px"></i> Free</span><span><i class="ev study" style="position:static;display:inline-block;width:12px;height:12px"></i> Approved study</span><span><i class="ev exam" style="position:static;display:inline-block;width:12px;height:12px"></i> Exam or test</span></div>
+  ${S.conns.gcal?`<div class="scroll" data-f="F063 F064 F065 F066 F067 F068 F071 F070 F073 F076 F078"><div class="cal"><div></div>${DN.map((d,i)=>`<div class="hd" style="${i===today?'color:var(--goldd)':''}">${d} ${7+i}</div>`).join('')}
+  <div>${Array.from({length:h1-h0},(_,i)=>`<div class="hr">${h0+i}:00</div>`).join('')}</div>
+  ${DN.map((_,d)=>`<div class="col" style="height:${(h1-h0)*px}px">${E.filter(e=>e.d===d&&e.e>h0).map(e=>{const s=Math.max(e.s,h0);return `<div class="ev ${e.c}" style="top:${(s-h0)*px}px;height:${(e.e-s)*px-2}px">${esc(e.t)}</div>`}).join('')}${d===today?`<div style="position:absolute;left:0;right:0;top:${(S.clock%DAY/60-h0)*px}px;height:2px;background:var(--gold)"></div>`:''}</div>`).join('')}</div></div>`:`<div class="empty">Calendar not connected. Turn it on to load your week (demo data).</div>`}</section>
+  <section class="card" data-f="F069 F072 F074 F077 F079 F080"><h2>Availability</h2><div class="grid4">${[['Wed',3],['Thu',7],['Fri',4],['Sat',0]].map(([d,h])=>`<div><div class="tiny muted">${d}</div><b>${h} h free</b></div>`).join('')}</div><p class="small muted">Week total before the test: ${feas().free} h. Commute, meals and ${S.prefs.sleep} h of sleep are excluded. No double-booked sessions found.</p></section>${fl('calendar')}</div>`;
+}
+
+/* ================= INBOX ================= */
+function vInbox(){
+  const ex=S._ex;
+  return `<div class="stack fade">
+  <section class="card" data-f="F021 F025 F029 F030 F031 F032 F037 F038 F039 F495"><h2>Paste a notice or a forwarded message</h2><textarea id="pasteIn" rows="3" placeholder="For example: Hackathon registration closes Tuesday 15 Dec, 6 pm. Late entries not accepted."></textarea>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><select id="pasteSrc" aria-label="Source"><option>Forwarded message</option><option>Official notice</option><option>Instructor email</option><option>Student entry</option></select><button class="btn p" data-a="extract">Extract</button><span class="tiny muted" style="align-self:center">Or try a seeded file:</span>${NOTICES.map(n=>`<button class="chip" data-a="seedEx" data-id="${n.id}">${esc(n.src)}</button>`).join('')}</div>
+  ${ex?exResult(ex):''}</section>
+  <section class="card" data-f="F024 F027 F028 F033 F034 F035 F036 F040 F022 F023 F026"><h2>Notices</h2>${NOTICES.map(n=>{const e=extract(n.text,n.src);return `<div style="padding:12px 0;border-bottom:1px solid #EAE5DA"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b class="small">${esc(n.from)}</b><span class="tag ${e.rank<=1?'t-auto':e.rank===2?'t-appr':'t-R'}">${esc(n.src)}</span><span class="tiny muted">${n.when}</span>${n.id==='n3'?`<span class="tag t-high">Conflicts with the official notice</span>`:''}</div><div class="small" style="margin:4px 0">${esc(n.text)}</div><div class="tiny muted">Extracted: ${e.type||'?'} · ${e.subject||'?'} · ${e.due!=null?fmt(e.due):'no date'} · confidence ${e.conf}${e.late?' · late policy found':''}${e.noRe?' · no retest':''}</div>${n.id==='n3'&&!S.noticesDone.n3?`<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm p" data-a="conf3" data-v="sat">Keep Saturday (official)</button><button class="btn sm" data-a="conf3" data-v="sun">It really moved to Sunday</button></div>`:n.id==='n3'?`<div class="tiny" style="color:var(--teal);margin-top:6px">✓ You confirmed: ${S.noticesDone.n3==='sat'?'Saturday, per the official notice':'Sunday'}</div>`:''}</div>`}).join('')}</section>
+  <section class="card" data-f="F181 F182 F183 F184 F185 F186 F187 F188 F189 F190 F198"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="margin:0;flex:1">Email (simulated)</h2><input type="text" id="mailQ" placeholder="Search email" value="${esc(S._mq||'')}" aria-label="Search email"><label class="sw"><input type="checkbox" data-c="mailAct" ${S._ma?'checked':''}>Needs action only</label></div>
+  ${EMAILS.filter(m=>(!S._ma||m.act)&&(!S._mq||(m.subj+m.body+m.from).toLowerCase().includes(S._mq.toLowerCase()))).map(m=>`<div style="padding:12px 0;border-bottom:1px solid #EAE5DA"><div style="display:flex;gap:8px;flex-wrap:wrap"><b class="small">${esc(m.subj)}</b>${m.act?'<span class="tag t-appr">Needs action</span>':''}<span class="tiny muted" style="margin-left:auto">${esc(m.from)}</span></div><div class="small muted">${esc(m.body)}</div><div class="tiny" style="margin-top:4px">Summary: ${esc(m.body.split('.')[0])}.${/extension|retest|late/i.test(m.body)?' <b>Mentions a second chance.</b>':''}</div></div>`).join('')||'<div class="empty">No email matches.</div>'}</section>
+  ${fl('inbox')}</div>`;
+}
+function exResult(e){
+  return `<div class="fade" style="margin-top:12px;padding:14px;border-radius:10px;background:var(--ivory)"><div class="small"><b>Found:</b> ${e.type||'type unknown'} · ${e.subject||'subject unknown'} · ${e.due!=null?fmt(e.due):'<span style="color:var(--red)">no date found</span>'}${e.hours?` · ${e.hours} h`:''}</div>
+  <div class="tiny muted" style="margin-top:4px">Source: ${esc(e.source)} (rank ${e.rank}) · Confidence: <b>${e.conf}</b>${e.late?' · Late policy':''}${e.ext?' · Extension mentioned':''}${e.noRe?' · No retest':''}</div>
+  <div class="tiny muted">Snippet: “${esc(e.snippet)}”</div>
+  ${e.conflict?`<div class="small" style="margin-top:8px;color:var(--red)"><b>Conflict:</b> ${esc(e.conflict.task.title)} is on ${fmt(e.conflict.theirs)} in a ${e.conflict.winner==='existing'?'higher-ranked':'lower-ranked'} source. The agent never picks silently: confirm which is right.</div>`:''}
+  ${e.conf==='Low'?`<div class="small" style="margin-top:8px;color:var(--goldd)">Missing information: ${e.due==null?'date':''} ${!e.type?'task type':''}. Please verify before it is planned.</div>`:''}
+  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm p" data-a="exAdd" ${e.due==null?'disabled':''}>Approve as a task</button><button class="btn sm" data-a="exClear">Discard</button></div></div>`;
+}
+
+/* ================= TASKS ================= */
+function vTasks(){
+  const open=S.tasks.filter(t=>t.status==='open'&&(!S.hideNon||t.value>=3));const q=(S._tq||'').toLowerCase();
+  const list=open.filter(t=>!q||(t.title+t.subject+t.type).toLowerCase().includes(q));
+  return `<div class="stack fade">
+  <section class="card" data-f="F001 F002 F003 F004 F009 F011"><h2>Quick add</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="qa" placeholder="OS lab record due Monday 3h" style="flex:1 1 280px" aria-label="New task in plain words"><button class="btn p" data-a="qadd">Add</button></div><p class="tiny muted" style="margin:6px 0 0">Type it in plain words. The agent pulls out the title, subject, type, date and hours.</p></section>
+  <section class="card" data-f="F020 F006 F007 F008"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><h2 style="margin:0;flex:1">Tasks (${list.length})</h2><input type="text" id="tq" placeholder="Search tasks" value="${esc(S._tq||'')}" aria-label="Search tasks"><button class="chip ${S._tv==='board'?'':'on'}" data-a="tview" data-v="table">Table</button><button class="chip ${S._tv==='board'?'on':''}" data-a="tview" data-v="board">Board</button></div>
+  ${S._tv==='board'?board(list):`<div class="scroll"><table class="tbl"><thead><tr><th>Task</th><th>Type</th><th>Due</th><th>Estimate</th><th>Second chance</th><th>Depends on</th><th>Source</th><th></th></tr></thead><tbody>${list.map(t=>`<tr><td><b>${esc(t.title)}</b><div class="tiny muted">${esc(t.subject)}${t.recurring?' · weekly':''}</div></td><td>${esc(t.type)}</td><td style="white-space:nowrap">${fmtS(t.due)}</td><td style="white-space:nowrap" data-f="F051 F060">${t.est?t.est.join('–'):t.full} h <span class="tag t-${t.conf==='High'?'low':t.conf==='Medium'?'med':'high'}">${t.conf||'Low'}</span><div style="margin-top:4px"><button class="btn sm" data-a="est" data-id="${t.id}" data-d="-1" aria-label="Lower estimate">−</button> <button class="btn sm" data-a="est" data-id="${t.id}" data-d="1" aria-label="Raise estimate">+</button></div></td><td class="small">${esc(t.secondTxt)}</td><td class="small">${(t.deps||[]).map(esc).join(', ')||'—'}</td><td class="small">${esc(t.src.kind)}</td><td style="white-space:nowrap"><button class="btn sm" data-a="topen" data-id="${t.id}">Open</button> <button class="btn sm" data-a="tdup" data-id="${t.id}" data-f="F015">Duplicate</button> ${t.key?`<button class="btn sm" data-a="tdone2" data-id="${t.id}" data-f="F176 F177">Done</button>`:`<button class="btn sm d" data-a="tdel" data-id="${t.id}" aria-label="Delete">Delete</button>`}</td></tr>`).join('')}</tbody></table></div>`}
+  ${list.length?'':'<div class="empty">No tasks match.</div>'}</section>
+  <section class="card" data-f="F016 F017"><h2>Done and deleted</h2>${S.tasks.filter(t=>t.status==='done').map(t=>`<div class="kv"><span>✓ ${esc(t.title)}</span><button class="btn sm" data-a="tdone2" data-id="${t.id}">Reopen</button></div>`).join('')}${S.trash.length?S.trash.map(t=>`<div class="kv"><span>${esc(t.title)}</span><button class="btn sm" data-a="trest" data-id="${t.id}">Restore</button></div>`).join(''):'<div class="small muted">Nothing here. Deleted tasks can be restored.</div>'}</section>
+  <section class="card" data-f="F041 F042 F043 F044 F045 F046 F047 F048 F049 F050 F052 F053 F054 F055 F056 F057 F058 F059"><h2>Estimates that learn</h2><p class="small muted" style="margin-top:0">From your last six weeks: actual time ÷ your estimate, by task type.</p>${Object.entries(S.learned).map(([k,v])=>`<div class="kv"><span>${k}</span><span>${v>1.1?`<b style="color:var(--red)">underestimated by ${Math.round((v-1)*100)}%</b>`:v<.95?`overestimated by ${Math.round((1-v)*100)}%`:'about right'}</span></div>`).join('')}<p class="tiny muted">Assignments run about 30% over, so the OS estimate is shown as a range up to the full 6 h.</p></section>
+  ${fl('tasks')}</div>`;
+}
+function board(list){const cols=[['Exam','Exams'],['Assignment','Assignments'],['Test','Placement'],['Other','Other']];return `<div class="grid4">${cols.map(([k,l])=>`<div style="background:var(--ivory);border-radius:10px;padding:10px"><b class="small">${l}</b>${list.filter(t=>k==='Other'?!['Exam','Assignment','Test'].includes(t.type):t.type===k).map(t=>`<div class="card" style="padding:10px;margin-top:8px"><b class="small">${esc(t.title)}</b><div class="tiny muted">${fmtS(t.due)} · ${t.full} h</div></div>`).join('')}</div>`).join('')}</div>`}
+function taskModal(t){return `<h2 style="font:800 20px Manrope;margin:0 0 6px">${esc(t.title)}</h2><div class="tiny muted">${esc(t.subject)} · ${esc(t.type)} · due ${fmt(t.due)} · source: ${esc(t.src.kind)}</div>
+  <h3 class="small" style="margin:14px 0 4px">Subtasks</h3>${(t.subs||[]).map((s,i)=>`<label class="sw"><input type="checkbox" data-c="sub" data-k="${t.id}" data-i="${i}" ${s.d?'checked':''}>${esc(s.t)}</label>`).join('')||'<div class="small muted">None</div>'}
+  <div style="display:flex;gap:6px;margin-top:6px"><input type="text" id="subIn" placeholder="Add a subtask" style="flex:1"><button class="btn sm" data-a="subAdd" data-id="${t.id}" data-f="F013">Add</button></div>
+  <h3 class="small" style="margin:14px 0 4px">Levels</h3><div class="small">${t.levels.map(l=>`${l[0]} h ${l[1]}`).join(' · ')}</div>
+  <h3 class="small" style="margin:14px 0 4px">Notes</h3><textarea id="noteIn" rows="3" data-f="F019">${esc(t.notes||'')}</textarea>
+  <label class="sw"><input type="checkbox" id="recIn" ${t.recurring?'checked':''} data-f="F014">Repeat weekly</label>
+  <label class="sw"><input type="checkbox" disabled data-f="F018">Attach a file (simulated in this prototype)</label>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn p" data-a="saveTask" data-id="${t.id}">Save</button><button class="btn" data-a="closeModal">Close</button></div>`}
+
+/* ================= ACADEMICS ================= */
+function vAcademics(){
+  const rows=SUBJ.map(s=>{const got=s.int.reduce((a,b)=>a+b,0)+s.asg.reduce((a,b)=>a+b,0),max=s.max.reduce((a,b)=>a+b,0)+20;const pct=Math.round(got/max*100);const risk=pct<55||s.att<75?'High':pct<65?'Medium':'Low';return{...s,got,max,pct,risk}});
+  const tg=rows.find(r=>r.n.startsWith(S.target.subj))||rows[0];const remain=40;const need=Math.max(0,Math.ceil((S.target.want/100)*(tg.max+remain)-tg.got));
+  return `<div class="stack fade"><section class="card scroll" data-f="F221 F222 F223 F224 F225 F226 F228 F229 F230 F231 F232 F233 F240"><h2>Marks and attendance (demo data)</h2><table class="tbl"><thead><tr><th>Subject</th><th>Internals</th><th>Assignments</th><th>Average so far</th><th>Attendance</th><th>Trend</th><th>Risk</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r.n}</b></td><td>${r.int.join(' · ')} / 20</td><td>${r.asg.join(' · ')} / 10</td><td><div style="display:flex;gap:8px;align-items:center"><div style="flex:1;min-width:80px">${hb(r.pct,100,r.pct<55?'var(--red)':'var(--teal2)')}</div><b>${r.pct}%</b></div></td><td style="color:${r.att<75?'var(--red)':''}">${r.att}%${r.att<75?' · below 75%':''}</td><td>${r.int[1]>r.int[0]?'↗ improving':r.int[1]<r.int[0]?'↘ declining':'→ steady'}</td><td><span class="tag t-${r.risk==='High'?'high':r.risk==='Medium'?'med':'low'}">${r.risk}</span></td></tr>`).join('')}</tbody></table><p class="tiny muted">OS assignment 2 shows 0: it was not submitted. Missing one assignment costs up to 10 marks; the late rule caps the loss at 1 mark a day if you submit late.</p></section>
+  <div class="row"><section class="card" data-f="F227 F094 F095 F237"><h2>What you need</h2><label class="f">Subject<select data-c="tsubj">${SUBJ.map(s=>`<option ${S.target.subj===s.n?'selected':''}>${s.n}</option>`).join('')}</select></label><label class="f" style="margin-top:8px">Target overall (%)<input type="number" min="40" max="100" value="${S.target.want}" data-c="twant"></label><p class="small" style="margin-top:12px">With ${remain} marks still to come in ${esc(tg.n)}, you need <b>${need} of ${remain}</b> (${Math.round(need/remain*100)}%) to reach ${S.target.want}%.${need>remain?' <b style="color:var(--red)">Not reachable this term: aim for the pass mark instead.</b>':''}</p></section>
+  <section class="card" data-f="F234 F235 F236 F238 F239"><h2>Recovery opportunities</h2><div class="kv"><span>Missing the OS assignment this week</span><b>up to −10 marks; late costs −1 a day</b></div><div class="kv"><span>Missing the DBMS internal</span><b style="color:var(--red)">−20 marks, no retest</b></div><div class="kv"><span>Software Engineering attendance 73%</span><b style="color:var(--red)">attend the next 4 classes to reach 75%</b></div><div class="kv"><span>Subjects with no recovery left</span><b>none yet</b></div><a class="btn" href="#plans" style="margin-top:10px">See your recovery plan</a></section></div>${fl('academics')}</div>`;
+}
+
+/* ================= PLACEMENT ================= */
+function vPlacement(){
+  return `<div class="stack fade"><section class="card scroll" data-f="F241 F242 F243 F244 F245 F246 F247 F248 F256"><h2>Drives</h2><table class="tbl"><thead><tr><th>Company</th><th>When</th><th>Format</th><th>Eligibility</th><th>Registration</th><th>Retest</th></tr></thead><tbody>${DRIVES.map(d=>{const ok=PROFILE.cgpa>=d.cg&&PROFILE.backlogs<=d.bl;return `<tr><td><b>${d.c}</b></td><td style="white-space:nowrap">${d.date}</td><td>${d.type}</td><td><span class="tag ${ok?'t-low':'t-high'}">${ok?'Eligible':'Not eligible'}</span><div class="tiny muted">CGPA ≥ ${d.cg} (you ${PROFILE.cgpa}) · backlogs ≤ ${d.bl}</div></td><td>${d.reg}</td><td>${d.retest==='No'?'<b style="color:var(--red)">No</b>':d.retest}</td></tr>`}).join('')}</tbody></table></section>
+  <div class="row"><section class="card" data-f="F249 F250 F251 F252 F253 F254 F255"><h2>DSA progress</h2>${DSA.map(([n,d,t])=>`<div style="display:grid;grid-template-columns:150px 1fr 50px;gap:8px;align-items:center;margin:6px 0" class="small"><span>${n}</span>${hb(d,t,'var(--gold)')}<span class="muted">${d}/${t}</span></div>`).join('')}<label class="sw"><input type="checkbox" checked>Mock interview 1 done</label><label class="sw"><input type="checkbox">Mock interview 2</label></section>
+  <section class="card" data-f="F257 F258 F259 F260"><h2>This week</h2><p class="small">Placement prep needs ${tk('pl').full} h against ${tk('db').full+tk('os').full} h of academic work before Friday.</p><div class="kv"><span>Postpone</span><b>Graphs and DP practice (to next week)</b></div><div class="kv"><span>Keep</span><b>Aptitude set and two timed coding problems</b></div><div class="kv"><span>Opportunity cost of skipping the test</span><b style="color:var(--red)">no retake known</b></div><a class="btn" href="#plans" style="margin-top:10px">Placement-week plan</a></section></div>${fl('placement')}</div>`;
+}
+
+/* ================= STUDY ================= */
+function vStudy(){
+  const q=S._quiz||{};let score=0;MCQ.forEach((m,i)=>{if(q[i]===m.a)score++});
+  return `<div class="stack fade"><section class="card" data-f="F203 F201 F202"><h2>Flashcards: database exam</h2><p class="tiny muted" style="margin-top:0">Click a card to flip it. Sample content written for the demo.</p><div class="grid3">${FLASH.map(([a,b],i)=>`<div class="flip" data-a="flip" tabindex="0" role="button" aria-label="Flashcard: ${esc(a)}"><div class="in"><div class="fc">${esc(a)}</div><div class="bc">${esc(b)}</div></div></div>`).join('')}</div></section>
+  <section class="card" data-f="F204 F205 F206 F210"><h2>Practice questions</h2>${MCQ.map((m,i)=>`<fieldset style="border:0;padding:0;margin:0 0 12px"><legend class="small" style="font-weight:600">${i+1}. ${esc(m.q)}</legend><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${m.o.map((o,j)=>`<button class="chip" data-a="quiz" data-i="${i}" data-j="${j}" style="${q[i]===j?(j===m.a?'background:var(--tealp);border-color:var(--teal)':'background:var(--redp);border-color:var(--red)'):q[i]!=null&&j===m.a?'border-color:var(--teal)':''}">${esc(o)}</button>`).join('')}</div></fieldset>`).join('')}<b class="small">Score: ${score} / ${Object.keys(q).length} answered</b></section>
+  <div class="row"><section class="card" data-f="F211 F212 F213 F220"><h2>One-page revision sheet</h2><ul class="small" style="padding-left:18px;margin:0;line-height:1.7"><li>Normal forms: 1NF atomic, 2NF no partial dependency, 3NF no transitive dependency, BCNF every determinant a key.</li><li>Joins: inner, left/right outer, full outer, cross, self.</li><li>Transactions: ACID; schedules; conflict serialisability; two-phase locking.</li><li>Indexing: B+ trees for ranges, hashing for equality.</li><li>Final evening: 30 min per topic, practice two past questions each.</li></ul></section>
+  <section class="card" data-f="F216 F217 F218 F219 F207 F208 F209 F214 F215"><h2>Topics</h2>${['ER model','Relational algebra','Normalisation','SQL','Transactions','Indexing'].map(t=>`<label class="sw"><input type="checkbox" data-c="topic" data-t="${t}" ${S.topics.done.includes(t)?'checked':''}>${t}</label>`).join('')}<p class="tiny muted">${S.topics.done.length} of 6 revised. Most marks in past papers: normalisation and transactions.</p></section></div>${fl('study')}</div>`;
+}
+
+/* ================= CAMPUS ================= */
+function vCampus(){
+  const only=S._dept;const items=CAMPUS.filter(c=>!only||c.dept);
+  const weeks=[2,3,3,4,5,4,6,8,5,4,7,9,6,5,3,2,6,8];
+  return `<div class="stack fade"><section class="card" data-f="F341 F342 F343 F344 F345 F346 F347 F348 F349 F350 F351 F352 F353 F354 F356 F357 F358 F359"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="margin:0;flex:1">Campus feed (demo)</h2><label class="sw"><input type="checkbox" data-c="dept" ${only?'checked':''}>Only my department</label></div>${items.map(c=>`<div class="kv"><span><b>${esc(c.t)}</b><div class="tiny muted">${esc(c.d)}</div></span><span class="tag ${c.tag==='Revised'||c.tag==='Cancelled'?'t-appr':c.tag==='Deadline'?'t-high':'t-low'}">${c.tag}</span></div>`).join('')}</section>
+  <section class="card" data-f="F355 F360 F483 F484"><h2>Semester workload forecast</h2><p class="small muted" style="margin-top:0">Deadlines per week across the semester (demo). Darker means more work.</p><div class="heat">${weeks.map((w,i)=>`<i title="Week ${i+1}: ${w} deadlines" style="background:rgba(169,69,59,${.12+w/10})"></i>`).join('')}</div><div class="tiny muted" style="display:flex;justify-content:space-between;margin-top:6px"><span>Week 1</span><span>This week (12)</span><span>Week 18</span></div></section>${fl('campus')}</div>`;
+}
+
+/* ================= TEAM ================= */
+function vTeam(){
+  const tot=S.team.reduce((a,t)=>a+t.h,0);const by={};S.team.forEach(t=>{const o=t.o||'Unassigned';by[o]=(by[o]||0)+t.h});
+  return `<div class="stack fade"><section class="card scroll" data-f="F321 F322 F323 F324 F325 F327 F333 F334 F338 F339"><h2>Mini project (due Thu 17 Dec)</h2><table class="tbl"><thead><tr><th>Task</th><th>Owner</th><th>Hours</th><th>Status</th></tr></thead><tbody>${S.team.map((t,i)=>`<tr><td>${esc(t.t)}</td><td><select data-c="owner" data-i="${i}" aria-label="Owner">${['','You','A.K.','R.M.','S.P.'].map(o=>`<option ${t.o===o?'selected':''} value="${o}">${o||'Unassigned'}</option>`).join('')}</select></td><td>${t.h} h</td><td><label class="sw" style="padding:0"><input type="checkbox" data-c="tdone" data-i="${i}" ${t.d?'checked':''}>${t.d?'Done':'Open'}</label></td></tr>`).join('')}</tbody></table>${S.team.some(t=>!t.o)?'<p class="small" style="color:var(--red)">One task has no owner.</p>':''}</section>
+  <div class="row"><section class="card" data-f="F335 F336 F337 F340"><h2>Workload split</h2>${Object.entries(by).map(([o,h])=>`<div style="display:grid;grid-template-columns:90px 1fr 40px;gap:8px;align-items:center;margin:6px 0" class="small"><span>${o}</span>${hb(h,tot,o==='Unassigned'?'var(--red)':'var(--teal2)')}<span>${h} h</span></div>`).join('')}<p class="small muted">${by['R.M.']>by['S.P.']*1.5?'Uneven: R.M. carries the most. Suggest moving the demo video to S.P.':''}</p></section>
+  <section class="card" data-f="F326 F328 F329 F330 F331 F332"><h2>Meeting and follow-up</h2><div class="kv"><span>Everyone free</span><b>Sat 12 Dec, 15:00–16:00</b></div><div class="small muted">Found by overlapping four calendars (demo).</div><h3 class="small" style="margin:12px 0 4px">Agenda</h3><ol class="small" style="margin:0;padding-left:18px"><li>Results section status</li><li>Assign the demo video</li><li>Slides review</li></ol><h3 class="small" style="margin:12px 0 4px">Draft to R.M.</h3><textarea rows="2" readonly>I'll send my part of the results section on Monday after my exam and placement test. Is that OK for the draft?</textarea><span class="tag t-appr" style="margin-top:6px">Needs approval to send</span></section></div>${fl('team')}</div>`;
+}
+
+/* ================= WELLBEING ================= */
+function vWellbeing(){
+  return `<div class="stack fade">${S.overwhelmed?`<section class="card" style="background:var(--tealp);border-color:#BFDCD3"><h2>Reduced-workload mode is on</h2><p class="small">Plans now aim for the essential level of each task. For the next hour: drink water, take a 20-minute walk, then do one 45-minute block. If this feeling keeps coming back, talk to someone you trust or your college's counselling service.</p><button class="btn" data-a="overwhelm" data-v="0">Turn off</button></section>`:''}
+  <div class="row"><section class="card" data-f="F381 F382 F383 F384 F393 F400"><h2>Protected time</h2><label class="f">Minimum sleep: ${S.prefs.sleep} h<input type="range" min="7" max="9" value="${S.prefs.sleep}" data-c="sleep"></label><label class="sw"><input type="checkbox" data-c="pref" data-k="noAllNighters" ${S.prefs.noAllNighters?'checked':''}>Never plan all-nighters</label><label class="sw"><input type="checkbox" data-c="pref" data-k="protectMeals" ${S.prefs.protectMeals?'checked':''}>Protect meal breaks</label><label class="sw"><input type="checkbox" data-c="pref" data-k="protectExercise" ${S.prefs.protectExercise?'checked':''}>Protect 1 h of exercise before Friday</label><p class="tiny muted">Changing these changes your free hours (${feas().free} h now) and the plans.</p></section>
+  <section class="card" data-f="F388 F389 F390 F391 F392 F394 F395 F396 F399"><h2>How are you doing?</h2><button class="btn ${S.overwhelmed?'':'p'}" data-a="overwhelm" data-v="1" ${S.overwhelmed?'disabled':''}>I'm overwhelmed</button><label class="sw"><input type="checkbox" data-c="paused" ${S.paused?'checked':''}>Pause planning and reminders</label><label class="sw"><input type="checkbox" data-c="hideNon" ${S.hideNon?'checked':''}>Hide non-essential tasks for now</label><p class="small muted">The agent never shames: overdue tasks show as "needs a new plan", not "failed".</p></section></div>
+  <div class="row"><section class="card" data-f="F385 F386 F387 F397 F398"><h2>Pressure this week</h2>${[['Wed',3],['Thu',7],['Fri',4],['Sat',2]].map(([d,h])=>`<div style="display:grid;grid-template-columns:40px 1fr 40px;gap:8px;align-items:center;margin:6px 0" class="small"><span>${d}</span>${hb(h,10,h>6?'var(--red)':'var(--teal2)')}<span>${h} h</span></div>`).join('')}<p class="tiny muted">Thursday is over 6 hours of study on top of classes. The plan keeps a 20-minute break every 90 minutes.</p></section>
+  <section class="card" data-f="F261 F262 F263 F264 F265 F266 F267 F268 F269 F270 F271 F272 F273 F274 F275 F276 F277 F278 F279 F280"><h2>Energy check-in</h2><div style="display:flex;gap:6px;flex-wrap:wrap">${[1,2,3,4,5].map(n=>`<button class="chip" data-a="energy" data-v="${n}">${['Drained','Low','OK','Good','Sharp'][n-1]}</button>`).join('')}</div><div class="small" style="margin-top:10px">${S.energy.map(e=>`${e.d}: energy ${e.e}/5`).join(' · ')}</div><p class="tiny muted">Your sharpest hours (demo history): 7–11 am. Hard topics go there; light revision goes after 9 pm.</p></section></div>${fl('wellbeing')}</div>`;
+}
+
+/* ================= INSIGHTS ================= */
+function lineChart(){const W=600,H=200,p=30,mx=26;const x=i=>p+i*(W-2*p)/(HIST.length-1),y=v=>H-p-v/mx*(H-2*p);
+  const path=k=>HIST.map((h,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(h[k]).toFixed(1)}`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Planned versus completed hours per week" style="width:100%;height:auto"><g stroke="#EAE5DA">${[0,10,20].map(v=>`<line x1="${p}" x2="${W-p}" y1="${y(v)}" y2="${y(v)}"/>`).join('')}</g><g font-size="11" fill="#505A6B">${[0,10,20].map(v=>`<text x="4" y="${y(v)+4}">${v}</text>`).join('')}${HIST.map((h,i)=>`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${h.w}</text>`).join('')}</g><path d="${path('plan')}" fill="none" stroke="#101A2C" stroke-width="2"/><path d="${path('done')}" fill="none" stroke="#2B6C60" stroke-width="2.5"/>${HIST.map((h,i)=>`<circle cx="${x(i)}" cy="${y(h.done)}" r="3.5" fill="#2B6C60"/>`).join('')}<text x="${W-p}" y="${y(HIST[5].plan)-8}" text-anchor="end" font-size="12" fill="#101A2C">Planned</text><text x="${W-p}" y="${y(HIST[5].done)+16}" text-anchor="end" font-size="12" fill="#2B6C60">Completed</text></svg>`}
+function vInsights(){
+  const acc=Math.round(HIST.reduce((a,h)=>a+h.est/h.act,0)/HIST.length*100),comp=Math.round(HIST.reduce((a,h)=>a+h.done/h.plan,0)/HIST.length*100);
+  return `<div class="stack fade"><div class="grid4"><div class="card tile"><div class="big">${comp}%</div><div class="lbl">Plan completion (6 weeks)</div></div><div class="card tile"><div class="big">${acc}%</div><div class="lbl">Estimate accuracy</div></div><div class="card tile"><div class="big">2 / 3</div><div class="lbl">Extension requests granted</div></div><div class="card tile"><div class="big">1</div><div class="lbl">Deadline missed this term</div></div></div>
+  <div class="row"><section class="card" data-f="F421 F422 F423 F434"><h2>Planned vs completed hours</h2>${lineChart()}</section>
+  <section class="card" data-f="F428 F429 F433 F435 F436"><h2>Where the time goes</h2>${[['DBMS',31],['OS',27],['Placement',22],['Project',12],['Other',8]].map(([n,v])=>`<div style="display:grid;grid-template-columns:90px 1fr 40px;gap:8px;align-items:center;margin:6px 0" class="small"><span>${n}</span>${hb(v,35,'var(--teal2)')}<span>${v}%</span></div>`).join('')}<p class="tiny muted">Most common cause of a failed plan: assignments taking longer than estimated (3 of 4 weeks).</p></section></div>
+  <section class="card" data-f="F424 F425 F426 F427 F430 F431 F432 F437 F438 F439 F440"><h2>Report</h2><p class="small">Over six weeks you completed ${comp}% of planned hours. Assignments ran 30% over estimate, so estimates now include that. Two of three extension requests were granted when sent at least a day before the cutoff. Peak load is this week.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="print">Print or save as PDF</button><button class="btn" data-a="copyReport">Copy report</button></div></section>${fl('insights')}</div>`;
+}
+
+/* ================= NOTIFICATIONS ================= */
+function vNotifications(){
+  const W=windows().filter(w=>w.open);const feed=[];
+  if(feas().gap<0)feed.push(['High','Your workload is 6 h over your free time.','F310']);
+  W.slice(0,3).forEach(w=>feed.push([w.cost,`${w.label}: ${left(S.clock,w.closes)} left.`,'F301']));
+  if(S.ext==='sent')feed.push(['Medium','Extension decision pending. Reminder at Thu 10:00.','F314']);
+  if(S.ext==='noreply')feed.push(['High','No reply by the cutoff. Plan B is waiting for your approval.','F313']);
+  return `<div class="row fade" style="align-items:flex-start"><section class="card" data-f="F308 F309 F311 F312 F315 F319 F320"><h2>Notification centre</h2>${S.paused?'<div class="small" style="color:var(--goldd)">Paused from Wellbeing. Only safety-critical alerts show.</div>':''}${feed.map(([c,t,f])=>`<div class="kv" data-f="${f}"><span>${esc(t)}</span><span class="tag t-${c==='High'?'high':c==='Medium'?'med':'low'}">${c}</span></div>`).join('')}<p class="tiny muted">${S.prefs.group?'Grouped: 1 summary instead of '+feed.length+' separate alerts.':''} ${S.prefs.escalate?'Only unresolved high-cost items escalate.':''}</p></section>
+  <section class="card" data-f="F301 F302 F303 F304 F305 F306 F307 F316 F317 F318"><h2>Reminder rules</h2>${Object.entries({deadline:'Deadline reminders',prep:'Preparation reminders',progress:'Assignment progress',placement:'Placement application reminders',ext:'Extension request reminders',follow:'Follow-up on unanswered requests',session:'Study session start',daily:'Daily summary (8:00)',weekly:'Weekly summary (Sunday)'}).map(([k,l])=>`<label class="sw"><input type="checkbox" data-c="rem" data-k="${k}" ${S.reminders[k]?'checked':''}>${l}</label>`).join('')}
+  <label class="f" style="margin-top:8px">Remind me before a deadline<select data-c="lead">${[30,60,180,1440].map(m=>`<option value="${m}" ${S.prefs.reminderLead==m?'selected':''}>${m<60?m+' min':m<1440?m/60+' h':'1 day'}</option>`).join('')}</select></label>
+  <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap"><label class="f">Quiet from<input type="number" min="0" max="23" value="${S.prefs.quiet[0]}" data-c="quiet" data-i="0" style="width:90px"></label><label class="f">to<input type="number" min="0" max="23" value="${S.prefs.quiet[1]}" data-c="quiet" data-i="1" style="width:90px"></label></div>
+  <label class="sw"><input type="checkbox" data-c="pref" data-k="group" ${S.prefs.group?'checked':''}>Group reminders into one notification</label><label class="sw"><input type="checkbox" data-c="pref" data-k="escalate" ${S.prefs.escalate?'checked':''}>Escalate only important unresolved tasks</label></section></div>${fl('notifications')}`;
+}
+
+/* ================= SETTINGS ================= */
+function vSettings(){
+  return `<div class="row fade" style="align-items:flex-start"><section class="card" data-f="F401 F402 F403 F404 F405 F406 F407 F408 F409 F410 F411 F412 F414 F415 F419 F420"><h2>What the agent has learned (demo)</h2>${Object.entries(S.learned).map(([k,v])=>`<div class="kv"><span>${k} time multiplier</span><span><input type="number" step="0.05" min="0.5" max="2" value="${v}" data-c="learn" data-k="${k}" style="width:90px" aria-label="${k} multiplier"></span></div>`).join('')}<div class="kv"><span>Preferred study hours</span><b>7–11 am, 7–10 pm</b></div><div class="kv"><span>Preferred block size</span><b>90 minutes</b></div><div class="kv"><span>Reminders you usually ignore</span><b>Daily summary</b></div><div class="kv"><span>Workload tolerance</span><b>about 6 h of study a day</b></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" data-a="resetLearn" data-f="F413 F418">Reset learned patterns</button></div><p class="tiny muted">Time entries more than 3× the estimate are ignored as likely mistakes (F417).</p></section>
+  <section class="card" data-f="F416"><h2>Preferences vs hard constraints</h2><div class="kv"><span>Exam and test dates</span><span class="tag t-high">Hard constraint</span></div><div class="kv"><span>${S.prefs.sleep} h sleep</span><span class="tag t-high">Hard constraint</span></div><div class="kv"><span>Morning study</span><span class="tag t-low">Preference</span></div><div class="kv"><span>Partial submission over asking for an extension</span><label class="sw" style="padding:0"><input type="checkbox" data-c="pref" data-k="preferPartial" ${S.prefs.preferPartial?'checked':''}>Preference</label></div><h3 style="margin-top:14px">Demo</h3><button class="btn d" data-a="resetAll">Reset the whole demo</button></section></div>${fl('settings')}`;
+}
+
+/* ================= PRIVACY ================= */
+function vPrivacy(){
+  const C=[['gcal','Google Calendar','Read your events · create study blocks (approval required)'],['gmail','Gmail','Read academic email · create drafts only; sending needs approval'],['portal','College portal','Read timetable, marks and attendance (or upload an export)'],['lms','LMS','Read assignment pages']];
+  return `<div class="stack fade"><section class="card" data-f="F441 F442 F443 F444 F445 F446 F447 F449 F497"><h2>Connected accounts (simulated)</h2>${C.map(([k,n,sc])=>`<div class="kv"><span><b>${n}</b><div class="tiny muted">${sc}</div></span><label class="sw" style="padding:0"><input type="checkbox" data-c="conn" data-k="${k}" ${S.conns[k]?'checked':''}>${S.conns[k]?'Connected':'Off'}</label></div>`).join('')}<p class="tiny muted">WhatsApp is never read directly: only messages you forward or paste (F455).</p></section>
+  <div class="row"><section class="card" data-f="F448 F450 F451 F452 F454 F459"><h2>Your data</h2><div class="kv"><span>Tasks stored</span><b>${S.tasks.length}</b></div><div class="kv"><span>Uploaded documents</span><b>${Object.keys(S.noticesDone).length?1:1} PDF (exam timetable)</b></div><div class="kv"><span>Every task shows its source</span><b>Yes</b></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" data-a="export">Export my data (JSON)</button><button class="btn d" data-a="delTasks">Delete extracted tasks</button><button class="btn d" data-a="delUploads">Delete uploads</button></div><p class="tiny muted">Encryption at rest is on the roadmap; this prototype keeps data only in your browser.</p></section>
+  <section class="card" data-f="F457 F458 F460"><h2>Audit log</h2>${S.audit.slice().reverse().map(x=>`<div class="kv"><span class="small">${fmtS(x.t)}</span><span class="small">${esc(x.txt)}</span></div>`).join('')}</section></div>${fl('privacy')}</div>`;
+}
+
+/* ================= FEATURES ================= */
+function vFeatures(){
+  const q=(S._fq||'').toLowerCase(),c=S._fc||'',l=S._fl||'';
+  const list=FEATS.filter(f=>(!q||f[1].toLowerCase().includes(q)||('f'+pad3(f[0])).includes(q))&&(!c||f[2]==c)&&(!l||f[4]===l));
+  const n={L:0,D:0,R:0};FEATS.forEach(f=>n[f[4]]++);
+  return `<div class="stack fade"><div class="grid4"><div class="card tile"><div class="big">500</div><div class="lbl">Features</div></div><div class="card tile"><div class="big" style="color:var(--teal)">${n.L}</div><div class="lbl">Working on demo data</div></div><div class="card tile"><div class="big" style="color:var(--goldd)">${n.D}</div><div class="lbl">Simulated (AI or integration step faked)</div></div><div class="card tile"><div class="big" style="color:var(--mute)">${n.R}</div><div class="lbl">Roadmap</div></div></div>
+  <section class="card"><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="fq" placeholder="Search features" value="${esc(S._fq||'')}" style="flex:1 1 220px" aria-label="Search features"><select data-c="fc" aria-label="Category"><option value="">All categories</option>${CATS.map((x,i)=>`<option value="${i+1}" ${c==i+1?'selected':''}>${i+1}. ${x}</option>`).join('')}</select><select data-c="flv" aria-label="Level"><option value="">All levels</option><option value="L" ${l==='L'?'selected':''}>Working</option><option value="D" ${l==='D'?'selected':''}>Simulated</option><option value="R" ${l==='R'?'selected':''}>Roadmap</option></select></div>
+  <div class="small muted" style="margin:10px 0">${list.length} shown</div><div class="scroll"><table class="tbl"><thead><tr><th>Code</th><th>Feature</th><th>Category</th><th>Screen</th><th>Level</th><th></th></tr></thead><tbody>${list.map(f=>`<tr><td><code>F${pad3(f[0])}</code></td><td>${esc(f[1])}</td><td class="small muted">${esc(CATS[f[2]-1])}</td><td class="small">${ROUTES[f[3]]?.[0]||f[3]}</td><td>${lvlTag(f[4])}</td><td><button class="btn sm" data-a="openF" data-f="${f[0]}">Open</button></td></tr>`).join('')}</tbody></table></div></section></div>`;
+}
+function vRoadmap(){
+  const R=FEATS.filter(f=>f[3]==='roadmap'||f[4]==='R');
+  return `<div class="stack fade"><section class="card"><h2>What comes next</h2><p class="small muted" style="margin-top:0">Not in this prototype. Shown so the full plan is visible.</p><div class="grid3">${R.map(f=>`<div class="card" style="background:var(--ivory)" data-f="F${pad3(f[0])}"><code class="tiny muted">F${pad3(f[0])}</code><div class="small" style="font-weight:600;margin-top:4px">${esc(f[1])}</div></div>`).join('')}</div></section>${fl('roadmap')}</div>`;
+}
+function vDemo(){location.hash='dashboard';setTimeout(()=>tourStart(),50);return ''}
+
+const ROUTES={dashboard:['Dashboard',vDashboard,'Decide'],radar:['Radar',vRadar,'Decide'],plans:['Plans',vPlans,'Decide'],simulate:['Simulate',vSimulate,'Decide'],actions:['Approvals and actions',vActions,'Act'],calendar:['Calendar',vCalendar,'Act'],inbox:['Inbox',vInbox,'Act'],tasks:['Tasks',vTasks,'Know'],academics:['Academics',vAcademics,'Know'],placement:['Placement',vPlacement,'Know'],study:['Study',vStudy,'Know'],campus:['Campus',vCampus,'Know'],team:['Team',vTeam,'Know'],wellbeing:['Wellbeing',vWellbeing,'Me'],insights:['Insights',vInsights,'Me'],notifications:['Notifications',vNotifications,'Me'],settings:['Settings',vSettings,'Me'],privacy:['Privacy',vPrivacy,'Me'],agents:['Agent trace',vAgents,'Under the hood'],features:['Feature catalogue',vFeatures,'Under the hood'],roadmap:['Roadmap',vRoadmap,'Under the hood'],demo:['Guided demo',vDemo,null]};
+/* ================= INTRO: dense particle story ================= */
+const Intro=(()=>{
+  const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+  const story=document.getElementById('story'),lines=[...document.querySelectorAll('#intro .line')];
+  const phone=document.getElementById('phone'),cta=document.getElementById('icta'),bar=document.getElementById('ibar'),hint=document.getElementById('hint'),rail=document.getElementById('rail'),itop=document.getElementById('itop');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const names=['Start','Work','Time','Windows','Choose','Act'];
+  rail.innerHTML=names.slice(1).map((n,i)=>`<button data-k="${i+1}"><span>${n}</span>0${i+1}</button>`).join('');
+  const S6=6,PAL=[[236,240,248],[96,186,166],[240,204,120],[232,104,90],[201,162,78],[150,170,210]];
+  let W=0,H=0,dpr=1,N=0,P=[],CI=[],AL=[],seedA,ox,oy,buckets=[],geo={},bg=null,sparks=[];
+  let running=false,p=0,mx=-9999,my=-9999;
+  const rnd=(()=>{let s=11;return()=>(s=(s*16807)%2147483647)/2147483647})();
+  const inTri=(ax,ay,bx,by,cx,cy)=>{let u=rnd(),v=rnd();if(u+v>1){u=1-u;v=1-v}return[ax+u*(bx-ax)+v*(cx-ax),ay+u*(by-ay)+v*(cy-ay)]};
+  function build(){
+    W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;dpr=Math.min(devicePixelRatio||1,1.5);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    N=W<700?2600:6500;
+    const cx=W/2,cy=H*.69,s=Math.min(W*.3,H*.19);geo={cx,cy,s};
+    P=[...Array(S6)].map(()=>new Float32Array(N*2));CI=[...Array(S6)].map(()=>new Uint8Array(N));AL=[...Array(S6)].map(()=>new Uint8Array(N));
+    seedA=new Float32Array(N);ox=new Float32Array(N);oy=new Float32Array(N);
+    const gap=Math.min(W*.28,320),cw=Math.min(180,W*.24),M=Math.ceil(N/3),ps=W<600?2.6:3,per=Math.max(10,Math.floor(cw/ps));
+    const plans=[[8,0,6],[8,2,4],[4,6,4]];
+    const set=(st,i,x,y,c,a)=>{P[st][i*2]=x;P[st][i*2+1]=y;CI[st][i]=c;AL[st][i]=Math.round(a*10)};
+    for(let i=0;i<N;i++){
+      const t=i<N*.4?0:i<N*.7?1:2,over=rnd()<.3;seedA[i]=rnd()*6.283;
+      // 0: a slow galaxy of hours
+      const ga=rnd()*6.283,gr=Math.pow(rnd(),.55)*Math.max(W,H)*.62;set(0,i,cx+Math.cos(ga)*gr*1.2,H*.5+Math.sin(ga)*gr*.62,rnd()<.15?5:t,.25+rnd()*.5);
+      // 1: piling around the glass
+      const a=rnd()*6.283,r=s*(1.05+Math.pow(rnd(),1.7)*1.25);set(1,i,cx+Math.cos(a)*r*1.18,cy+Math.sin(a)*r*.82,t,.55+rnd()*.45);
+      // 2: fill the hourglass, or spill (the 6 hours that don't fit)
+      if(!over){const top=rnd()<.35;const q=top?inTri(cx-s*.55,cy-s*.95,cx+s*.55,cy-s*.95,cx,cy-6):inTri(cx-s*.6,cy+s*.97,cx+s*.6,cy+s*.97,cx,cy+s*.18);set(2,i,q[0],top?Math.max(q[1],cy-s*.55):q[1],t,.95)}
+      else set(2,i,cx+(rnd()-.5)*s*3.8,cy+s*1.12+Math.pow(rnd(),.6)*(H-cy-s*1.15),3,.85);
+      // 3: orbit ring around the radar
+      const an=i/N*6.283+rnd()*.02,rr=s*1.25*(1+(rnd()-.5)*.16);set(3,i,cx+Math.cos(an)*rr,cy+Math.sin(an)*rr,t,.85);
+      // 4: plan columns
+      const k=i%3,rk=Math.floor(i/3),f=rk/M*14,pl=plans[k],tt=f<pl[0]?0:f<pl[0]+pl[1]?1:2;
+      set(4,i,cx+(k-1)*gap-per*ps/2+(rk%per)*ps+1,cy+s*.95-Math.floor(rk/per)*ps,tt,k===0?1:.35);
+      // 5: gold dust in daylight
+      set(5,i,rnd()*W,Math.pow(rnd(),1.3)*H*.62,4,.18+rnd()*.25);
+    }
+    geo.cols={gap,base:cy+s*.95,h:Math.ceil(M/per)*ps};
+    // bucket particles by (colour, alpha) pair for each transition, so each frame sets fillStyle once per bucket
+    buckets=[];for(let k=0;k<S6-1;k++){const m=new Map();for(let i=0;i<N;i++){const key=((CI[k][i]*8+CI[k+1][i])*11+AL[k][i])*11+AL[k+1][i];let b=m.get(key);if(!b){b={ca:CI[k][i],cb:CI[k+1][i],aa:AL[k][i]/10,ab:AL[k+1][i]/10,ix:[]};m.set(key,b)}b.ix.push(i)}buckets.push([...m.values()].map(b=>({...b,ix:Int32Array.from(b.ix)})))}
+    // background star field, drawn once
+    bg=document.createElement('canvas');bg.width=W*dpr;bg.height=H*1.4*dpr;const g=bg.getContext('2d');g.scale(dpr,dpr);
+    const stars=W<700?2200:6000;for(let i=0;i<stars;i++){const r=rnd(),c=r<.08?'232,199,122':r<.16?'96,186,166':'220,228,245';g.fillStyle=`rgba(${c},${(.05+rnd()*.35).toFixed(2)})`;const z=rnd()<.97?.7+rnd()*.7:1.6;g.fillRect(rnd()*W,rnd()*H*1.4,z,z)}
+    sparks=Array.from({length:W<700?120:320},()=>({x:rnd()*W,y:rnd()*H,ph:rnd()*6.28,sp:.6+rnd()*1.8,c:rnd()<.5?'232,199,122':'160,220,205'}));
+  }
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,mix=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+  const prog=()=>{const r=story.getBoundingClientRect(),span=story.offsetHeight-innerHeight;return cl(-r.top/span)*(S6-1)};
+  const bell=(k,x)=>Math.max(0,1-Math.abs(x-k)*2.4);
+  function glass(a){if(a<=0)return;const{cx,cy,s}=geo;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='rgba(245,243,238,.6)';ctx.lineWidth=1.5;ctx.beginPath();
+    ctx.moveTo(cx-s*.62,cy-s);ctx.quadraticCurveTo(cx-s*.5,cy-s*.2,cx-8,cy);ctx.quadraticCurveTo(cx-s*.5,cy+s*.2,cx-s*.62,cy+s);
+    ctx.moveTo(cx+s*.62,cy-s);ctx.quadraticCurveTo(cx+s*.5,cy-s*.2,cx+8,cy);ctx.quadraticCurveTo(cx+s*.5,cy+s*.2,cx+s*.62,cy+s);ctx.stroke();
+    const gr=ctx.createLinearGradient(0,cy-s-12,0,cy-s-2);gr.addColorStop(0,'#F2D99A');gr.addColorStop(1,'#A9822F');ctx.fillStyle=gr;ctx.fillRect(cx-s*.8,cy-s-12,s*1.6,10);ctx.fillRect(cx-s*.8,cy+s+2,s*1.6,10);ctx.restore()}
+  function radar(a,t){if(a<=0)return;const{cx,cy,s}=geo,R=Math.min(s*1.7,W*.44);ctx.save();ctx.globalAlpha=Math.min(1,a);
+    ctx.strokeStyle='rgba(245,243,238,.12)';ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,R*.62,0,6.283);ctx.stroke();
+    const sw=(t*.6)%6.283;if(ctx.createConicGradient){const gr=ctx.createConicGradient(sw-.6,cx,cy);gr.addColorStop(0,'rgba(232,199,122,0)');gr.addColorStop(.095,'rgba(232,199,122,.2)');gr.addColorStop(.1,'rgba(232,199,122,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill()}
+    const arcs=[['Extension request · Thu 12:00',-2.6,-1.7,'232,199,122',1],['Database exam · no retest',-1.4,-.4,'236,240,248',0],['OS late: −1 mark/day',-.1,.9,'96,186,166',0],['Placement test · no second chance',1.2,2.3,'240,204,120',0]];
+    ctx.lineCap='round';ctx.font='500 13px Inter,sans-serif';
+    for(const[l,a0,a1,c,hot]of arcs){ctx.lineWidth=hot?7:4;ctx.strokeStyle=`rgba(${c},${hot?.5+.5*Math.abs(Math.sin(t*2.2)):.75})`;ctx.beginPath();ctx.arc(cx,cy,R,a0,a1);ctx.stroke();
+      const m=(a0+a1)/2,lx=cx+Math.cos(m)*(R+18),ly=cy+Math.sin(m)*(R+18);ctx.fillStyle=hot?'#E8C77A':'rgba(245,243,238,.88)';ctx.textAlign=Math.cos(m)>.2?'left':Math.cos(m)<-.2?'right':'center';ctx.textBaseline=Math.sin(m)>.3?'top':'bottom';if(W>560)ctx.fillText(l,lx,ly)}
+    ctx.restore()}
+  function cols(a){if(a<=0)return;const{cx}=geo,{gap,base,h}=geo.cols;ctx.save();ctx.globalAlpha=Math.min(1,a);ctx.textAlign='center';
+    [['Plan A · ask for extension','8 · 0 · 6 h'],['Plan B · partial OS','8 · 2 · 4 h'],['Plan C · finish OS','4 · 6 · 4 h']].forEach(([t,hh],k)=>{if(W<600)t=t.split(' · ')[0];const x=cx+(k-1)*gap;ctx.fillStyle=k?'rgba(245,243,238,.55)':'#E8C77A';ctx.font=`${k?500:600} ${W<600?12:15}px Inter,sans-serif`;ctx.fillText(t,x,base-h-34);ctx.font='500 12px Inter,sans-serif';ctx.fillStyle='rgba(154,166,188,.9)';ctx.fillText(hh,x,base-h-16);if(!k){ctx.fillStyle='#E8C77A';ctx.fillText('Recommended',x,base+24)}});
+    ctx.strokeStyle='rgba(224,103,90,.7)';ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(cx-gap+70,base+18);ctx.lineTo(cx-70,base+18);ctx.stroke();ctx.fillStyle='rgba(224,103,90,.95)';ctx.fillText('No reply by Thu noon → B',cx-gap/2,base+38);ctx.restore()}
+  const bgA=[11,19,34],bgB=[245,243,238];
+  function frame(ms){
+    if(!running)return;const t=ms/1000;p+=(prog()-p)*(reduce?1:.1);
+    const k=Math.min(S6-2,Math.floor(p)),f=ease(cl(p-k)),day=cl((p-4.25)/.6);
+    const b=bgA.map((v,i)=>Math.round(mix(v,bgB[i],day)));ctx.fillStyle=`rgb(${b})`;ctx.fillRect(0,0,W,H);document.getElementById('intro').style.background=`rgb(${b})`;
+    if(bg){ctx.globalAlpha=1-day*.85;ctx.drawImage(bg,0,-p*H*.08,W,H*1.4);ctx.globalAlpha=1}
+    if(!reduce)for(const sp of sparks){const a=(Math.sin(t*sp.sp+sp.ph)+1)/2*(1-day)*.8;if(a<.05)continue;ctx.fillStyle=`rgba(${sp.c},${a.toFixed(2)})`;ctx.fillRect(sp.x,sp.y,2,2)}
+    glass(cl((p-.6)*2)*cl((3.6-p)*2));radar(bell(3,p)*1.2,t);cols(bell(4,p)*1.3);
+    const A=P[k],B=P[k+1],j=reduce?0:1,sz=W<700?1.6:1.8,R=110;
+    for(const bk of buckets[k]){const ca=PAL[bk.ca],cb=PAL[bk.cb];ctx.fillStyle=`rgba(${mix(ca[0],cb[0],f)|0},${mix(ca[1],cb[1],f)|0},${mix(ca[2],cb[2],f)|0},${mix(bk.aa,bk.ab,f).toFixed(2)})`;
+      const ix=bk.ix;for(let n=0;n<ix.length;n++){const i=ix[n],sd=seedA[i];
+        let x=mix(A[i*2],B[i*2],f)+Math.sin(t*.8+sd)*2.4*j,y=mix(A[i*2+1],B[i*2+1],f)+Math.cos(t*.7+sd)*2.4*j;
+        if(k===0&&j)x+=Math.sin(t*.15+sd)*14*(1-f);
+        const dx=x-mx,dy=y-my;let tx=0,ty=0;if(dx*dx+dy*dy<R*R){const d=Math.sqrt(dx*dx+dy*dy)||1,push=(R-d)/R*28;tx=dx/d*push;ty=dy/d*push}
+        ox[i]+=(tx-ox[i])*.12;oy[i]+=(ty-oy[i])*.12;ctx.fillRect(x+ox[i],y+oy[i],sz,sz)}}
+    lines.forEach(el=>{const kk=+el.dataset.k,o=kk===0?Math.max(0,1-p*2.2):kk===5?cl((p-4.45)*2.5):bell(kk,p);el.style.opacity=o.toFixed(3);el.style.transform=`translateY(${(1-o)*14}px)`});
+    hint.style.opacity=Math.max(0,1-p*4).toFixed(2);
+    const ph=cl((p-4.55)*2.6);phone.style.opacity=ph;phone.style.transform=`translate(-50%,${mix(30,0,ease(ph))}%)`;
+    cta.style.opacity=cl((p-4.8)*5);cta.style.pointerEvents=p>4.8?'auto':'none';
+    bar.style.width=(p/(S6-1)*100).toFixed(1)+'%';const cur=Math.round(p);for(const bt of rail.children)bt.setAttribute('aria-current',+bt.dataset.k===cur);
+    rail.style.color=day>.5?'#505A6B':'';itop.style.color=day>.5?'#101A2C':'#F5F3EE';itop.classList.toggle('day',day>.5);
+    document.getElementById('n3').textContent=`−${Math.round(6*cl((p-1.55)*2.2))} h`;
+    if(!document.hidden)requestAnimationFrame(frame);
+  }
+  const t0=Date.now();setInterval(()=>{const lf=Math.max(0,16*3600-Math.floor((Date.now()-t0)/1000)),h=Math.floor(lf/3600),m=Math.floor(lf%3600/60),s=lf%60;document.getElementById('cd').textContent=`${h} h ${pad(m)} m ${pad(s)} s left`},1000);
+  const go=k=>{const span=story.offsetHeight-innerHeight;scrollTo({top:story.offsetTop+span*k/(S6-1),behavior:reduce?'auto':'smooth'})};
+  rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)});
+  document.getElementById('skip').addEventListener('click',()=>go(5));
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});addEventListener('pointerleave',()=>{mx=my=-9999});
+  const ro=new ResizeObserver(()=>{if(running)build()});ro.observe(cv);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running)requestAnimationFrame(frame)});
+  return{start(){if(running)return;running=true;build();requestAnimationFrame(frame)},stop(){running=false}};
+})();
+/* ================= router and shell ================= */
+const $=s=>document.querySelector(s),view=$('#view');
+function nav(cur){
+  const groups={};for(const [k,[n,,g]] of Object.entries(ROUTES))if(g)(groups[g]=groups[g]||[]).push([k,n]);
+  const pend=S.actions.filter(a=>a.status==='pending').length;
+  return Object.entries(groups).map(([g,it])=>`<div class="grp">${g}</div>${it.map(([k,n])=>`<a class="nav ${k===cur?'on':''}" href="#${k}" ${k===cur?'aria-current="page"':''}><i></i>${n}${k==='actions'&&pend?`<span class="ct">${pend}</span>`:''}</a>`).join('')}`).join('')+`<div class="grp">Story</div><a class="nav" href="#intro"><i></i>Replay the intro</a><a class="nav" href="#demo"><i></i>Start the guided demo</a>`;
+}
+function topbar(){
+  const f=feas();const el=$('#feas');el.className='pill '+(f.gap<0?'bad':'ok');el.innerHTML=`<i></i>${f.gap<0?`−${-f.gap} h · Over capacity`:`Fits · +${f.gap} h`}`;
+  $('#clockB').textContent=fmt(S.clock)+' ▾';
+}
+let lastRoute=null;
+function render(){
+  let r=location.hash.slice(1)||'intro';
+  if(r==='intro'){$('#app').style.display='none';$('#intro').style.display='block';Intro.start();document.title='Sādhya Siddhi';return}
+  if(!ROUTES[r])r='dashboard';
+  Intro.stop();$('#intro').style.display='none';$('#app').style.display='block';
+  $('#nav').innerHTML=nav(r);$('#title').textContent=ROUTES[r][0];document.title=ROUTES[r][0]+' · Sādhya Siddhi';
+  const y=r===lastRoute?scrollY:0;view.innerHTML=ROUTES[r][1]();topbar();
+  if(r!==lastRoute){scrollTo(0,0);$('#side').classList.remove('open')}else scrollTo(0,y);
+  lastRoute=r;save();
+  if(r==='agents'&&S._stream){S._stream=false;streamTrace()}
+}
+addEventListener('hashchange',render);
+
+/* ================= toasts, modal, audit ================= */
+const copyT=t=>{try{return navigator.clipboard.writeText(t).then(()=>true,()=>false)}catch(e){return Promise.resolve(false)}};
+function toast(msg,undo){const d=document.createElement('div');d.className='toast';d.innerHTML=`<span>${esc(msg)}</span>${undo?'<button>Undo</button>':''}`;if(undo)d.querySelector('button').onclick=()=>{undo();d.remove()};$('#toasts').appendChild(d);setTimeout(()=>d.remove(),undo?6000:3500)}
+function modal(html){$('#mbox').innerHTML=html;$('#modal').style.display='flex';$('#mbox').querySelector('button,input,textarea')?.focus()}
+function closeModal(){$('#modal').style.display='none'}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function log(txt,undo){S.audit.push({t:S.clock,txt,undo:!!undo,u:undo||null})}
+const act=id=>S.actions.find(a=>a.id===id);
+
+/* ================= agent actions ================= */
+function choose(name){
+  const prev=S.chosen;S.chosen=name;const p=canonical().find(x=>x.name===name);
+  const b=S.actions.find(a=>a.kind==='blocks');if(b)b.status='pending';
+  log(`Chose Plan ${name}`,{type:'choose',prev});toast(`Plan ${name} chosen. ${p&&p.ext?'Approve the extension request next.':'Approve the study blocks next.'}`,()=>{S.chosen=prev;render()});
+}
+function approveEmail(){
+  const a=act('a1');if(!a||a.status!=='pending')return;a.status='sent';S.ext='sent';if(!S.chosen)S.chosen='A';
+  copyT(a.body);
+  const ix=S.audit.length;log('Extension request approved and sent (copied for your email app)',{type:'email'});toast('Request marked sent and copied. Watching for a reply until Thu 12:00.',()=>{undoEntry(ix);render()});
+}
+function approveBlocks(){const b=S.actions.find(a=>a.kind==='blocks');if(!b||!S.chosen)return;b.status='done';const ix=S.audit.length;log(`Added study blocks for Plan ${S.chosen} to your calendar`,{type:'blocks'});toast('Study blocks added to your calendar.',()=>{undoEntry(ix);render()})}
+function approveSwitch(){const a=S.actions.find(x=>x.kind==='switch'&&x.status==='pending');if(!a)return;a.status='done';const prev=S.chosen;S.chosen='B';const b=S.actions.find(x=>x.kind==='blocks');if(b)b.status='done';log('Switched to Plan B after no reply by the cutoff',{type:'choose',prev});toast('Plan B approved. Calendar updated: OS gets 2 h before Friday.')}
+function undoEntry(i){const e=S.audit[i];if(!e||!e.u)return;const u=e.u;
+  if(u.type==='email'){const a=act('a1');a.status='pending';S.ext='none'}
+  if(u.type==='blocks'){const b=S.actions.find(a=>a.kind==='blocks');b.status='pending'}
+  if(u.type==='choose'){S.chosen=u.prev}
+  if(u.type==='del'){const t=S.trash.find(x=>x.id===u.id);if(t){S.trash=S.trash.filter(x=>x.id!==u.id);t.status='open';S.tasks.push(t)}}
+  e.undo=false;e.u=null;log('Undid: '+e.txt);toast('Undone.')}
+function setReply(r){
+  const a=act('a1');if(a)a.status='done';S.ext=r;
+  if(r==='approved'){log('Extension approved: OS moved to Monday');toast('Extension approved. Plan A stands; 6 h of OS scheduled before Monday.')}
+  else{log('Extension refused');if(S.chosen==='A')S.actions.unshift({id:'sw'+Date.now(),kind:'switch',title:'Switch to Plan B',tier:'appr',status:'pending'});toast('Extension refused. Plan B is ready for your approval.')}
+}
+function monitor(){
+  if(S.clock>=CUTOFF){
+    if(S.ext==='sent'){S.ext='noreply';log('No reply by Thu 12:00: Monitor sent the task back to the Planner');
+      if(S.chosen==='A'&&!S.actions.some(a=>a.kind==='switch'&&a.status==='pending'))S.actions.unshift({id:'sw'+Date.now(),kind:'switch',title:'Switch to Plan B',tier:'appr',status:'pending'});
+      toast('Thursday 12:00, no reply. Plan B is waiting for your approval.')}
+    else if(S.ext==='none'){const a=act('a1');if(a&&a.status==='pending'){a.status='done';log('Extension window closed without a request')}}
+  }
+}
+function setClock(t){S.clock=Math.max(NOW0,t);sec=0;monitor();render()}
+function streamTrace(){const ol=document.getElementById('trace');if(!ol)return;const items=[...ol.children];items.forEach(li=>li.style.opacity=0);
+  items.forEach((li,i)=>setTimeout(()=>{li.style.opacity=1;li.style.animation='fade .35s';const d=li.querySelector('[data-type]');if(d&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const full=d.dataset.type;let n=0;d.textContent='';const iv=setInterval(()=>{n+=4;d.textContent=full.slice(0,n);if(n>=full.length)clearInterval(iv)},16)}},i*260))}
+
+/* ================= events ================= */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=b.dataset;
+  const R=()=>render();
+  switch(a){
+    case'why':modal(`<h2 style="font:800 18px Manrope;margin:0 0 8px">How this is worked out</h2><p class="small">${esc(d.t)}</p><button class="btn" data-a="closeModal">Close</button>`);break;
+    case'closeModal':closeModal();break;
+    case'clock':setClock(S.clock+(+d.m));break;
+    case'clockTo':setClock(+d.t);break;
+    case'prio':{const p=S.prefs.priority,i=p.indexOf(d.k),j=i+(+d.d);[p[i],p[j]]=[p[j],p[i]];toast('Priority order updated. Tie-breaks follow it.');R();break}
+    case'variant':S.variant=d.v;R();break;
+    case'choose':choose(d.p);R();break;
+    case'cust':{const t=tk(d.k);const L=[0,...t.levels.map(l=>l[0])];S.custom=S.custom||{...(canonical()[1]||canonical()[0]).alloc};let i=L.indexOf(S.custom[d.k]);if(i<0)i=0;i=Math.max(0,Math.min(L.length-1,i+(+d.d)));S.custom[d.k]=L[i];R();break}
+    case'chooseCustom':{S.chosen='A';toast('Your custom plan is saved as the active plan.');log('Chose a custom plan');R();break}
+    case'sim':S._sim=+d.i<0?null:+d.i;R();break;
+    case'applySim':{const r=runScenario(S._sim);const keep={audit:S.audit,actions:S.actions};S=Object.assign(r.after,{_sim:null});S.audit=keep.audit;S.actions=keep.actions;if(S.ext==='refused'&&S.chosen==='A'&&!S.actions.some(x=>x.kind==='switch'&&x.status==='pending'))S.actions.unshift({id:'sw'+Date.now(),kind:'switch',title:'Switch to Plan B',tier:'appr',status:'pending'});log('Applied scenario: '+r.name);toast('Applied. Plans recalculated with the smallest change.');R();break}
+    case'approveEmail':{const ta=document.getElementById('draft');if(ta)act('a1').body=ta.value;approveEmail();R();break}
+    case'copy':copyT(act('a1').body).then(ok=>toast(ok?'Copied.':'Copy is blocked here: select the text and copy it.'));break;
+    case'reply':setReply(d.r);R();break;
+    case'approveBlocks':approveBlocks();R();break;
+    case'approveSwitch':approveSwitch();R();break;
+    case'reject':S._rej=d.id;modal(rejectBox());break;
+    case'rejWhy':{closeModal();const to={hours:'wellbeing',estimate:'tasks',priority:'radar',deadline:'inbox'}[d.k];const x=act(S._rej);if(x&&x.kind==='switch'){x.status='rejected';log('Rejected the switch to Plan B ('+d.k+')')}else log('Rejected a proposal ('+d.k+')');toast('Fix it here and the agent replans.');location.hash=to;break}
+    case'undo':undoEntry(+d.i);R();break;
+    case'rerun':{S._stream=true;log('Re-ran the agents');if(location.hash!=='#agents'){render();S._stream=false;streamTrace()}else R();break}
+    case'extract':{const v=document.getElementById('pasteIn').value.trim();if(!v){toast('Paste some text first.');break}S._ex=extract(v,document.getElementById('pasteSrc').value);S._exText=v;R();break}
+    case'seedEx':{const n=NOTICES.find(x=>x.id===d.id);S._ex=extract(n.text,n.src);S._exText=n.text;R();break}
+    case'exAdd':{const e=S._ex;const t=quickAdd(S._exText);t.title=(e.subject?e.subject+' ':'')+(e.type||'task').toLowerCase();t.title=t.title.charAt(0).toUpperCase()+t.title.slice(1);t.due=e.due;t.type=e.type||'Task';t.subject=e.subject||'General';t.src={kind:e.source,rank:e.rank,conf:e.conf};if(e.noRe){t.second='none';t.secondTxt='No retest'}if(e.late){t.second='late';t.secondTxt='Late accepted with penalty'}S.tasks.push(t);S._ex=null;log('Created a task from a notice: '+t.title);toast('Task created with its source attached.');R();break}
+    case'exClear':S._ex=null;R();break;
+    case'conf3':S.noticesDone.n3=d.v;log(d.v==='sat'?'Confirmed the placement test is on Saturday (official notice)':'You said the test moved to Sunday');toast(d.v==='sat'?'Kept Saturday. The forwarded message is marked unofficial.':'Noted. Plans will update when the official notice changes.');R();break;
+    case'qadd':{const v=document.getElementById('qa').value.trim();if(!v)break;const t=quickAdd(v);S.tasks.push(t);log('Added task: '+t.title);toast(`Added “${t.title}” · ${t.type} · ${fmtS(t.due)} · ${t.full} h`);R();break}
+    case'tview':S._tv=d.v;R();break;
+    case'est':{const t=tk(d.id);t.full=Math.max(1,t.full+(+d.d));t.levels[t.levels.length-1][0]=t.full;t.est=[Math.max(1,t.full-2),t.full];t.conf='High';toast(`${t.title}: estimate now ${t.full} h. Plans updated.`);R();break}
+    case'tdone2':{const t=tk(d.id);t.status=t.status==='done'?'open':'done';log((t.status==='done'?'Marked done: ':'Reopened: ')+t.title);toast(t.status==='done'?`${t.title} marked done. Plans updated.`:`${t.title} reopened.`);R();break}
+    case'tdel':{const t=tk(d.id);t.status='deleted';S.tasks=S.tasks.filter(x=>x.id!==d.id);S.trash.push(t);const ix=S.audit.length;log('Deleted task: '+t.title,{type:'del',id:t.id});toast(`Deleted “${t.title}”.`,()=>{undoEntry(ix);R()});R();break}
+    case'trest':{const t=S.trash.find(x=>x.id===d.id);S.trash=S.trash.filter(x=>x.id!==d.id);t.status='open';S.tasks.push(t);log('Restored task: '+t.title);R();break}
+    case'tdup':{const t=clone(tk(d.id));t.id='t'+Date.now();t.key=undefined;t.title+=' (copy)';t.due+=7*DAY;S.tasks.push(t);toast('Duplicated for next week.');R();break}
+    case'topen':modal(taskModal(tk(d.id)));break;
+    case'subAdd':{const v=document.getElementById('subIn').value.trim();if(v){tk(d.id).subs.push({t:v,d:false});modal(taskModal(tk(d.id)))}break}
+    case'saveTask':{const t=tk(d.id);t.notes=document.getElementById('noteIn').value;t.recurring=document.getElementById('recIn').checked;closeModal();toast('Saved.');R();break}
+    case'flip':b.classList.toggle('on');break;
+    case'quiz':{S._quiz=S._quiz||{};if(S._quiz[d.i]==null)S._quiz[d.i]=+d.j;R();break}
+    case'overwhelm':S.overwhelmed=d.v==='1';S.prefs.reduced=S.overwhelmed;log(S.overwhelmed?'Turned on reduced-workload mode':'Turned off reduced-workload mode');toast(S.overwhelmed?'Reduced-workload mode on. Plans aim for the essential parts.':'Back to normal planning.');R();break;
+    case'energy':S.energy.push({d:fmtS(S.clock).split(' ')[0],e:+d.v});toast('Thanks. Logged.');R();break;
+    case'print':try{window.print()}catch(err){toast('Printing is blocked here. Use Copy report.')}break;
+    case'copyReport':copyT(view.innerText.slice(0,4000)).then(ok=>toast(ok?'Report copied.':'Copy is blocked here.'));break;
+    case'resetLearn':S.learned={Exam:1,Assignment:1,Test:1,Lab:1};log('Reset learned patterns');toast('Learned patterns reset.');R();break;
+    case'resetAll':S=seed();save();toast('Demo reset.');R();break;
+    case'export':{const txt=JSON.stringify({tasks:S.tasks,prefs:S.prefs,audit:S.audit},null,1);copyT(txt).then(ok=>ok?toast('Your data (JSON) is copied to the clipboard.'):modal(`<h2 style="font:800 18px Manrope">Your data</h2><textarea rows="12">${esc(txt)}</textarea><button class="btn" data-a="closeModal">Close</button>`));log('Exported data');break}
+    case'delTasks':{const n=S.tasks.filter(t=>t.src.kind!=='Student entry'&&!['db','os','pl'].includes(t.key)).length;S.tasks=S.tasks.filter(t=>t.src.kind==='Student entry'||['db','os','pl'].includes(t.key));log('Deleted extracted tasks');toast(`Deleted ${n} extracted task${n===1?'':'s'}. The demo scenario stays.`);R();break}
+    case'delUploads':log('Deleted uploaded documents');toast('Uploads deleted.');R();break;
+    case'openF':openFeature(+d.f);break;
+  }
+  save();
+});
+document.addEventListener('change',e=>{
+  const el=e.target,c=el.dataset.c;if(!c)return;const d=el.dataset;
+  switch(c){
+    case'value':tk(d.k).value=+el.value;break;
+    case'sub':{const t=tk(d.k);t.subs[+d.i].d=el.checked;break}
+    case'conn':S.conns[d.k]=el.checked;log(`${el.checked?'Connected':'Revoked'} ${d.k} (simulated)`);toast(el.checked?'Connected (simulated, demo data).':'Access revoked.');break;
+    case'pref':S.prefs[d.k]=el.checked;break;
+    case'sleep':S.prefs.sleep=+el.value;toast(`Sleep protected: ${el.value} h. Free hours now ${feas().free}.`);break;
+    case'paused':S.paused=el.checked;break;case'hideNon':S.hideNon=el.checked;break;
+    case'mailAct':S._ma=el.checked;break;
+    case'tsubj':S.target.subj=el.value;break;case'twant':S.target.want=+el.value;break;
+    case'topic':{const L=S.topics.done;if(el.checked)L.push(d.t);else L.splice(L.indexOf(d.t),1);break}
+    case'dept':S._dept=el.checked;break;
+    case'owner':S.team[+d.i].o=el.value;break;case'tdone':S.team[+d.i].d=el.checked;break;
+    case'rem':S.reminders[d.k]=el.checked;break;case'lead':S.prefs.reminderLead=+el.value;break;case'quiet':S.prefs.quiet[+d.i]=+el.value;break;
+    case'learn':S.learned[d.k]=+el.value;break;
+    case'fc':S._fc=el.value;break;case'flv':S._fl=el.value;break;
+    case'draft':act('a1').body=el.value;break;
+  }
+  save();if(!['draft'].includes(c))render();
+});
+let typing;document.addEventListener('input',e=>{const id=e.target.id;if(!['tq','fq','mailQ'].includes(id))return;clearTimeout(typing);typing=setTimeout(()=>{const k={tq:'_tq',fq:'_fq',mailQ:'_mq'}[id];S[k]=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById(id);if(n){n.focus();n.setSelectionRange(pos,pos)}},220)});
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal()}
+  if(e.key==='Escape'){closeModal();$('#pal').style.display='none'}
+  if(e.key==='Enter'&&e.target.id==='qa')document.querySelector('[data-a=qadd]')?.click();
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('flip')){e.preventDefault();e.target.classList.toggle('on')}
+});
+$('#menuT').addEventListener('click',()=>{const s=$('#side');s.classList.toggle('open');$('#menuT').setAttribute('aria-expanded',s.classList.contains('open'))});
+$('#clockB').addEventListener('click',()=>modal(`<h2 style="font:800 18px Manrope;margin:0 0 4px">Demo clock</h2><p class="small muted">Now ${fmt(S.clock)}. Moving time lets you see the Monitor agent react.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" data-a="clock" data-m="60">+1 hour</button><button class="btn" data-a="clock" data-m="360">+6 hours</button><button class="btn g" data-a="clockTo" data-t="${CUTOFF}">Thu 12:00 (cutoff)</button><button class="btn" data-a="clockTo" data-t="${T(4,10)}">Fri 10:00</button><button class="btn" data-a="clockTo" data-t="${NOW0}">Back to Wed 20:00</button></div><div style="margin-top:12px"><button class="btn d" data-a="resetAll">Reset the whole demo</button> <button class="btn" data-a="closeModal">Close</button></div>`));
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.closest('[data-a=clock],[data-a=clockTo],[data-a=resetAll]'))setTimeout(closeModal,10)});
+
+/* ================= live countdown ================= */
+let sec=0;setInterval(()=>{if(document.hidden||$('#app').style.display==='none')return;sec++;if(sec>=60){sec=0;S.clock++;monitor();save();$('#clockB').textContent=fmt(S.clock)+' ▾'}
+  const el=document.getElementById('cdTile');if(el&&S.clock<CUTOFF&&!['approved','refused','noreply'].includes(S.ext)){const m=CUTOFF-S.clock-1,s=60-sec;el.textContent=`${Math.floor(m/60)} h ${pad(m%60)} m ${pad(s%60)} s`}},1000);
+
+/* ================= feature deep links and palette ================= */
+function openFeature(id){const f=FEATS.find(x=>x[0]===id);const code='F'+pad3(id);$('#pal').style.display='none';
+  if(location.hash.slice(1)!==f[3])location.hash=f[3];else render();
+  setTimeout(()=>{let el=[...document.querySelectorAll('[data-f]')].find(n=>n.dataset.f.split(' ').includes(code)&&!n.closest('details'));
+    if(!el){const det=document.getElementById('fl-'+f[3]);if(det)det.open=true;el=det?.querySelector(`[data-f="${code}"]`)}
+    if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')}},120)}
+function openPal(){$('#pal').style.display='flex';const i=$('#palIn');i.value='';palList('');i.focus()}
+function palList(q){q=q.toLowerCase();const r=Object.entries(ROUTES).filter(([k,v])=>v[2]&&v[0].toLowerCase().includes(q)).map(([k,v])=>`<li><button data-go="${k}"><b>${v[0]}</b><span class="tiny muted">Screen</span></button></li>`);
+  const t=S.tasks.filter(x=>x.status==='open'&&x.title.toLowerCase().includes(q)).slice(0,4).map(x=>`<li><button data-go="tasks"><b>${esc(x.title)}</b><span class="tiny muted">Task · ${fmtS(x.due)}</span></button></li>`);
+  const f=FEATS.filter(x=>!q||x[1].toLowerCase().includes(q)||('f'+pad3(x[0])).includes(q)).slice(0,40).map(x=>`<li><button data-feat="${x[0]}"><code class="tiny muted">F${pad3(x[0])}</code><span style="flex:1">${esc(x[1])}</span>${lvlTag(x[4])}</button></li>`);
+  $('#palList').innerHTML=[...r,...t,...f].join('')||'<li class="empty">No matches</li>'}
+$('#palIn').addEventListener('input',e=>palList(e.target.value));
+$('#pal').addEventListener('click',e=>{if(e.target.id==='pal'){$('#pal').style.display='none';return}const b=e.target.closest('button');if(!b)return;if(b.dataset.go){$('#pal').style.display='none';location.hash=b.dataset.go}else if(b.dataset.feat)openFeature(+b.dataset.feat)});
+$('#openPal').addEventListener('click',openPal);
+
+/* ================= guided demo ================= */
+const TOUR=[
+ {r:'dashboard',t:'You need 20 hours and have 14',p:'A database exam, an OS assignment and a placement test, all before Saturday. The agent spots the 6-hour shortfall on Wednesday night, while options are still open.',h:'.grid4'},
+ {r:'radar',t:'One window closes first',p:'The extension request has to go by Thursday 12:00. The exam and the test have no second chance, so they are what the agent protects.',h:'.rrow'},
+ {r:'plans',t:'Plan A protects what can\'t be recovered',p:'Plan A keeps the database exam and the placement test whole and asks for an OS extension. If no approval comes by Thursday noon, Plan B takes over.',h:'.grid3 .card'},
+ {r:'actions',t:'You approve. It acts.',p:'Next approves the extension email (marked sent and copied for your email app) and adds the study blocks to your calendar. Nothing is sent without you.',h:'.card',go:()=>{if(!S.chosen)S.chosen='A';approveEmail();approveBlocks()}},
+ {r:'dashboard',t:'Thursday, 12:00. No reply.',p:'Next moves the demo clock to the cutoff. The Monitor sees no reply and sends the task back to the Planner.',h:'.alert',go:()=>{S.clock=CUTOFF;monitor()}},
+ {r:'actions',t:'Plan B, ready for approval',p:'Plan B submits the essential OS parts on time and keeps the database at full effort. Next approves it.',h:'.card',go:()=>approveSwitch()},
+ {r:'agents',t:'Every step is traced',p:'Ten rule-based agents, each with its inputs, outputs and the Verifier\'s checks. The demo is done: explore any screen, or reset the demo from the clock menu.',h:'.trace',go:null}
+];
+function tourStart(){S.tourStep=0;tourShow()}
+function tourShow(){const st=TOUR[S.tourStep];if(!st){$('#tour').style.display='none';return}
+  if(location.hash.slice(1)!==st.r)location.hash=st.r;else render();
+  if(st.r==='agents')setTimeout(streamTrace,150);
+  $('#tour').style.display='block';$('#tt').textContent=st.t;$('#tp').textContent=st.p;$('#tdots').innerHTML=TOUR.map((_,i)=>`<i class="${i<=S.tourStep?'on':''}"></i>`).join('');
+  $('#tNext').textContent=S.tourStep===TOUR.length-1?'Finish':'Next';$('#tBack').disabled=S.tourStep===0;
+  setTimeout(()=>{const el=document.querySelector(st.h);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')}},200);save()}
+$('#tNext').addEventListener('click',()=>{const st=TOUR[S.tourStep];if(st&&st.go)st.go();S.tourStep++;if(S.tourStep>=TOUR.length){S.tourStep=-1;$('#tour').style.display='none';toast('Demo finished. Everything you see is live on demo data.');render()}else tourShow()});
+$('#tBack').addEventListener('click',()=>{if(S.tourStep>0){S.tourStep--;tourShow()}});
+$('#tExit').addEventListener('click',()=>{S.tourStep=-1;$('#tour').style.display='none';save()});
+
+render();if(S.tourStep>=0&&location.hash.slice(1)!=='intro')tourShow();
+
+}
+</script>
+</body>
+</html>
